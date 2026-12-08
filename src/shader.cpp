@@ -1,0 +1,111 @@
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <glad/glad.h>
+#include "shader.hpp"
+
+int Shader::getUniformLocation(const std::string& name) const
+{
+	return glGetUniformLocation(m_ID, name.c_str());
+}
+
+std::string Shader::readShaderCode(const char* path) const
+{
+	std::ifstream shaderFile;
+
+	shaderFile.open(path);
+	
+	if (!shaderFile)
+	{
+		std::cerr << "ERROR::SHADER::FILE_OPEN_FAIL" << std::endl;
+		return false;
+	}
+
+	std::stringstream shaderStream;
+
+	shaderStream << shaderFile.rdbuf();	
+
+	shaderFile.close();
+
+	return shaderStream.str();
+}
+
+unsigned int Shader::compileShader(GLenum type, const char* shaderCode) const
+{
+	if (type != GL_VERTEX_SHADER || type != GL_FRAGMENT_SHADER) return 0;
+
+	unsigned int shader;
+	int success;
+	char infoLog[512];
+
+	shader = glCreateShader(type);
+	glShaderSource(shader, 1, &shaderCode, NULL);
+	glCompileShader(shader);
+
+	glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+	if (!success)
+	{
+		glGetShaderInfoLog(shader, 512, NULL, infoLog);
+		std::cerr << "ERROR::SHADER::" << (type == GL_VERTEX_SHADER ? "VERTEX" : "FRAGMENT") << "::COMPILATION_FAILED\n"
+			<< infoLog << std::endl;
+		return 0;
+	}
+
+	return shader;
+}
+
+void Shader::use()
+{
+	glUseProgram(m_ID);
+}
+
+bool Shader::build()
+{
+	// Read in files
+	const char* vShaderCode = readShaderCode(m_vertexPath).c_str();
+	const char* fShaderCode = readShaderCode(m_fragmentPath).c_str();
+
+
+	unsigned int vertex = compileShader(GL_VERTEX_SHADER, vShaderCode);
+	unsigned int fragment = compileShader(GL_FRAGMENT_SHADER, fShaderCode);
+
+	if (!vertex || !fragment) return false;
+
+	m_ID = glCreateProgram();
+
+	glAttachShader(m_ID, vertex);
+	glAttachShader(m_ID, fragment);
+
+	glLinkProgram(m_ID);
+
+	int success;
+	char infoLog[512];
+
+	glGetProgramiv(m_ID, GL_LINK_STATUS, &success);
+	if (!success)
+	{
+		glGetProgramInfoLog(m_ID, 512, NULL, infoLog);
+		std::cerr << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
+		return false;
+	}
+
+	glDeleteShader(vertex);
+	glDeleteShader(fragment);
+
+	return true;
+}
+
+void Shader::setBool(const std::string& name, bool value) const
+{
+	glUniform1i(getUniformLocation(name), (int)value);
+}
+
+void Shader::setInt(const std::string& name, int value) const
+{
+	glUniform1i(getUniformLocation(name), value);
+}
+
+void Shader::setFloat(const std::string& name, float value) const
+{
+	glUniform1i(getUniformLocation(name), value);
+}
