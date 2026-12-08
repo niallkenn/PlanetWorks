@@ -4,10 +4,19 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
-GLFWwindow* window_init(int width, int height, const char* title);
+class Window
+{
+private:
+	GLFWwindow* m_window_ptr;
 
-void window_framebuffer_size_callback(GLFWwindow* window, int width, int height);
+	void FramebufferSizeCallback(GLFWwindow* window, int width, int height);
 
-void window_process_input(GLFWwindow* window);
+public:
+	bool Create(int width, int height, const char* title);
+	void Update();
+	bool ShouldClose() const;
+	void Destroy();
+	void ProcessInput();
+};
 
 #endif // WINDOW_HPP
