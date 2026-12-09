@@ -9,7 +9,7 @@ class Application
 {
 private:
 	bool m_running = false;
-	Window m_window;
+	Window m_window {};
 
 public:
 	bool Init();

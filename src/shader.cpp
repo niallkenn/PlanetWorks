@@ -18,7 +18,7 @@ std::string Shader::readShaderCode(const char* path) const
 	if (!shaderFile)
 	{
 		std::cerr << "ERROR::SHADER::FILE_OPEN_FAIL" << std::endl;
-		return false;
+		return "";
 	}
 
 	std::stringstream shaderStream;
@@ -27,12 +27,14 @@ std::string Shader::readShaderCode(const char* path) const
 
 	shaderFile.close();
 
-	return shaderStream.str();
+	std::string returnString = shaderStream.str();
+
+	return returnString;
 }
 
 unsigned int Shader::compileShader(GLenum type, const char* shaderCode) const
 {
-	if (type != GL_VERTEX_SHADER || type != GL_FRAGMENT_SHADER) return 0;
+	if ((type != GL_VERTEX_SHADER) && (type != GL_FRAGMENT_SHADER)) return 0;
 
 	unsigned int shader;
 	int success;
@@ -62,9 +64,12 @@ void Shader::use()
 bool Shader::build()
 {
 	// Read in files
-	const char* vShaderCode = readShaderCode(m_vertexPath).c_str();
-	const char* fShaderCode = readShaderCode(m_fragmentPath).c_str();
 
+	std::string vShaderCodeStr = readShaderCode(m_vertexPath);
+	std::string fShaderCodeStr = readShaderCode(m_fragmentPath);
+	
+	const char* vShaderCode = vShaderCodeStr.c_str();
+	const char* fShaderCode = fShaderCodeStr.c_str();
 
 	unsigned int vertex = compileShader(GL_VERTEX_SHADER, vShaderCode);
 	unsigned int fragment = compileShader(GL_FRAGMENT_SHADER, fShaderCode);
@@ -107,5 +112,5 @@ void Shader::setInt(const std::string& name, int value) const
 
 void Shader::setFloat(const std::string& name, float value) const
 {
-	glUniform1i(getUniformLocation(name), value);
+	glUniform1f(getUniformLocation(name), value);
 }

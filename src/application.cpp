@@ -1,5 +1,6 @@
 #include "application.hpp"
 #include "window.hpp"
+#include "shader.hpp"
 
 bool Application::Init()
 {
@@ -12,6 +13,9 @@ bool Application::Init()
 
 void Application::Run()
 {
+	Shader shader("src/vertex.glsl", "src/fragment.glsl");
+	shader.build();
+
 	while (m_running && !m_window.ShouldClose())
 	{
 		m_window.ProcessInput();
