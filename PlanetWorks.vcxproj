@@ -170,6 +170,7 @@
     <ClCompile Include="dependencies\GLAD\src\glad.c" />
     <ClCompile Include="dependencies\STB_IMAGE\src\stb_image.cpp" />
     <ClCompile Include="src\application.cpp" />
+    <ClCompile Include="src\indexBuffer.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\shader.cpp" />
     <ClCompile Include="src\texture.cpp" />
@@ -183,6 +184,7 @@
     <ClInclude Include="dependencies\GLFW\include\GLFW\glfw3native.h" />
     <ClInclude Include="dependencies\STB_IMAGE\include\stb_image.hpp" />
     <ClInclude Include="src\application.hpp" />
+    <ClInclude Include="src\indexBuffer.hpp" />
     <ClInclude Include="src\shader.hpp" />
     <ClInclude Include="src\texture.hpp" />
     <ClInclude Include="src\vertexBuffer.hpp" />
