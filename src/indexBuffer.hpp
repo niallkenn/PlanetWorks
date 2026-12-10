@@ -1,5 +1,5 @@
-#ifndef VB_HPP
-#define VB_HPP
+#ifndef IB_HPP
+#define IB_HPP
 
 class IndexBuffer
 {
@@ -15,4 +15,4 @@ public:
 	void Unbind() const;
 };
 
-#endif // !VB_HPP
+#endif // !IB_HPP
