@@ -1,11 +1,47 @@
 #include <iostream>
 #include "window.hpp"
+#include "camera.hpp"
 
 // Called when window is resized
 // Must have window param, even if not used, setcallback function requires it
 void window_framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
 	glViewport(0, 0, width, height);
+}
+
+void window_mouse_callback(GLFWwindow* window, double xpos, double ypos)
+{
+	Window* instance = (Window*)(glfwGetWindowUserPointer(window));
+
+	if (instance)
+	{
+		if (instance->first_mouse_move)
+		{
+			instance->last_mouse_position.x = xpos;
+			instance->last_mouse_position.y = ypos;
+			instance->first_mouse_move = false;
+		}
+
+		instance->mouse_position = glm::vec2(
+			(float)xpos,
+			(float)ypos
+		);
+
+		instance->mouse_moved = true;
+	}
+}
+
+void window_scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
+{
+	Window* instance = (Window*)(glfwGetWindowUserPointer(window));
+
+	float minFov = 20.0f;
+	float maxFov = 45.0f;
+
+	if (instance)
+	{
+		instance->scroll_offset += (float)yoffset;
+	}
 }
 
 bool Window::Create(int width, int height, const char* title)
@@ -40,6 +76,11 @@ bool Window::Create(int width, int height, const char* title)
 
 	// Tell glfw what function is called when window is resized
 	glfwSetFramebufferSizeCallback(m_window_ptr, window_framebuffer_size_callback);
+	glfwSetWindowUserPointer(m_window_ptr, this);
+	glfwSetCursorPosCallback(m_window_ptr, window_mouse_callback);
+	glfwSetScrollCallback(m_window_ptr, window_scroll_callback);
+
+	glfwSetInputMode(m_window_ptr, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
 	return true;
 }
@@ -69,8 +110,7 @@ bool Window::ShouldClose() const
 	return glfwWindowShouldClose(m_window_ptr);
 }
 
-void Window::ProcessInput()
+bool Window::IsKeyPressed(int key) const
 {
-	if (glfwGetKey(m_window_ptr, GLFW_KEY_ESCAPE) == GLFW_PRESS)
-		glfwSetWindowShouldClose(m_window_ptr, true);
+	return glfwGetKey(m_window_ptr, key) == GLFW_PRESS;
 }
