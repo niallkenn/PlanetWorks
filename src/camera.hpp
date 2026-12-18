@@ -37,6 +37,8 @@ public:
 	void MoveUp(float dt);
 	void MoveDown(float dt);
 
+	void SetDirection(float yaw, float pitch);
+
 	void ProcessMouseMovement(float xoffset, float yoffset, bool constrainPitch = true);
 	void ProcessMouseScroll(float yoffset, bool constrainFov = true);
 

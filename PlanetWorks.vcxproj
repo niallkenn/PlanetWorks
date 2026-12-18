@@ -635,6 +635,7 @@
     <None Include="dependencies\GLM\glm\gtx\vector_query.inl" />
     <None Include="dependencies\GLM\glm\gtx\wrap.inl" />
     <None Include="src\fragmentShader.glsl" />
+    <None Include="src\lightFragmentShader.glsl" />
     <None Include="src\vertexShader.glsl" />
   </ItemGroup>
   <ItemGroup>

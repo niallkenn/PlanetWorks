@@ -28,22 +28,22 @@ Camera::Camera(
 
 void Camera::MoveForward(float dt)
 {
-	Position += glm::vec3(Front.x, 0.0f, Front.z) * MovementSpeed * dt;
+	Position += glm::normalize(glm::vec3(Front.x, 0.0f, Front.z)) * MovementSpeed * dt;
 }
 
 void Camera::MoveBackward(float dt)
 {
-	Position -= glm::vec3(Front.x, 0.0f, Front.z) * MovementSpeed * dt;
+	Position -= glm::normalize(glm::vec3(Front.x, 0.0f, Front.z)) * MovementSpeed * dt;
 }
 
 void Camera::MoveRight(float dt)
 {
-	Position += Right * MovementSpeed * dt;
+	Position += glm::normalize(glm::vec3(Right.x, 0.0f, Right.z)) * MovementSpeed * dt;
 }
 
 void Camera::MoveLeft(float dt)
 {
-	Position -= Right * MovementSpeed * dt;
+	Position -= glm::normalize(glm::vec3(Right.x, 0.0f, Right.z)) * MovementSpeed * dt;
 }
 
 void Camera::MoveUp(float dt)
@@ -54,6 +54,13 @@ void Camera::MoveUp(float dt)
 void Camera::MoveDown(float dt)
 {
 	Position -= WorldUp * MovementSpeed * dt;
+}
+
+void Camera::SetDirection(float yaw, float pitch)
+{
+	Yaw = yaw;
+	Pitch = pitch;
+	updateVectors();
 }
 
 void Camera::ProcessMouseMovement(float xoffset, float yoffset, bool constrainPitch)

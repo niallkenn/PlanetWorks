@@ -17,8 +17,8 @@ void window_mouse_callback(GLFWwindow* window, double xpos, double ypos)
 	{
 		if (instance->first_mouse_move)
 		{
-			instance->last_mouse_position.x = xpos;
-			instance->last_mouse_position.y = ypos;
+			instance->last_mouse_position.x = (float)xpos;
+			instance->last_mouse_position.y = (float)ypos;
 			instance->first_mouse_move = false;
 		}
 
