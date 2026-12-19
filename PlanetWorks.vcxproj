@@ -639,7 +639,10 @@
     <None Include="src\vertexShader.glsl" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="resources\textures\container2.png" />
+    <Image Include="resources\textures\container2_specular.png" />
     <Image Include="resources\textures\monkey.png" />
+    <Image Include="resources\textures\monkeyFilled.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
