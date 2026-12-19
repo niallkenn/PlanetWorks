@@ -102,9 +102,11 @@ void Application::Run()
 
 	Texture texture("resources/textures/container2.png");
 	Texture texture_specular("resources/textures/container2_specular.png");
+	Texture texture_emission("resources/textures/container2_emission.png");
 
 	texture.Bind(0);
 	texture_specular.Bind(1);
+	texture_emission.Bind(2);
 
 	glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
 
@@ -117,7 +119,7 @@ void Application::Run()
 	m_camera.SetDirection(yaw, pitch);
 
 	shader.use();
-	shader.setVec3("light.position", lightPos);
+	shader.setVec3("pointLights[0].position", lightPos);
 
 	while (m_running && !m_window.ShouldClose())
 	{
@@ -149,6 +151,7 @@ void Application::Run()
 		va.Bind();
 
 		glm::mat4 model = glm::mat4(1.0f);
+		model = glm::translate(model, glm::vec3(15.0f, 0.0f, 15.0f));
 		
 		glm::mat4 view = m_camera.GetViewMatrix();
 
@@ -165,18 +168,30 @@ void Application::Run()
 
 		shader.setInt("material.diffuse", 0); // texture unit
 		shader.setInt("material.specular", 1);
+		
 		shader.setFloat("material.shininess", 0.4f * 128.0f);
 
-		glm::vec3 lightColor(1.0f);
+		glm::vec3 lightColor(1.0f, 0.0f, 0.0f);
 		float lightIntensity = 1.0f;
 
 		glm::vec3 ambientColor = lightColor * 0.2f * lightIntensity;
 		glm::vec3 diffuseColor = lightColor * lightIntensity;
 		glm::vec3 specularColor = lightColor * lightIntensity;	
 
-		shader.setVec3("light.ambient", ambientColor);
-		shader.setVec3("light.diffuse", diffuseColor);
-		shader.setVec3("light.specular", specularColor);
+		shader.setVec3("pointLights[0].ambient", ambientColor);
+		shader.setVec3("pointLights[0].diffuse", diffuseColor);
+		shader.setVec3("pointLights[0].specular", specularColor);
+
+		shader.setFloat("pointLights[0].constant", 1.0f);
+		shader.setFloat("pointLights[0].linear", 0.045f);
+		shader.setFloat("pointLights[0].quadratic", 0.00075f);
+
+		shader.setVec3("dirLight.direction", glm::vec3(0.0f, -1.0f, 0.0f));
+		shader.setVec3("dirLight.ambient", glm::vec3(0.15f));
+		shader.setVec3("dirLight.diffuse", glm::vec3(0.65f));
+		shader.setVec3("dirLight.specular", glm::vec3(1.0f));
+
+		shader.setInt("numPointLights", 1);
 
 		glClearColor(0.2f, 0.2f, 0.2f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
