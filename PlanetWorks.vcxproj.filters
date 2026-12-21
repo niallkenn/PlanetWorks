@@ -54,6 +54,9 @@
     <ClCompile Include="src\mesh.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\model.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dependencies\GLAD\include\glad\glad.h">
@@ -1217,6 +1220,9 @@
     <ClInclude Include="src\mesh.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\model.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="dependencies\GLFW\lib\glfw3.lib" />
@@ -1677,6 +1683,9 @@
     <None Include="dependencies\ASSIMP\lib\cmake\assimp-6.0\assimpConfigVersion.cmake" />
     <None Include="dependencies\ASSIMP\lib\cmake\assimp-6.0\assimpTargets.cmake" />
     <None Include="dependencies\ASSIMP\lib\cmake\assimp-6.0\assimpTargets-debug.cmake" />
+    <None Include="dependencies\ASSIMP\bin\assimp-vc145-mtd.dll" />
+    <None Include="resources\models\monkey.mtl" />
+    <None Include="resources\models\monkey.obj" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="resources\textures\monkey.png">

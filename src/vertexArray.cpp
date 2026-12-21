@@ -1,4 +1,5 @@
 #include "vertexArray.hpp"
+#include <iostream>
 
 VertexArray::VertexArray()
 	: m_ID(0)
@@ -8,6 +9,7 @@ VertexArray::VertexArray()
 
 VertexArray::~VertexArray()
 {
+	std::cout << "Destroying VAO: " << m_ID << std::endl;
 	glDeleteVertexArrays(1, &m_ID);
 }
 

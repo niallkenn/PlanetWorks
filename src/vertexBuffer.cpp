@@ -1,5 +1,6 @@
 #include <glad/glad.h>
 #include "vertexBuffer.hpp"
+#include <iostream>
 
 VertexBuffer::VertexBuffer(const void* data, unsigned int size)
 	: m_ID(0)
@@ -13,6 +14,7 @@ VertexBuffer::VertexBuffer(const void* data, unsigned int size)
 
 VertexBuffer::~VertexBuffer()
 {
+	std::cout << "Destroying VBO: " << m_ID << std::endl;
 	glDeleteBuffers(1, &m_ID);
 }
 
