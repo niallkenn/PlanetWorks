@@ -1,9 +1,8 @@
 #version 330 core
 
 struct Material {
-	sampler2D diffuse;
-	sampler2D specular;
-	sampler2D emission;
+	sampler2D texture_diffuse;
+	sampler2D texture_specular;
 	float shininess;
 };
 
@@ -66,9 +65,9 @@ vec3 CalculateDirLight(DirLight light, vec3 normal, vec3 viewDir)
 	vec3 reflectDir = reflect(-lightDir, normal);
 	float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
 
-	vec3 ambient = light.ambient * vec3(texture(material.diffuse, texCoords));
-	vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, texCoords));
-	vec3 specular = light.specular * spec * vec3(texture(material.specular, texCoords));
+	vec3 ambient = light.ambient * vec3(texture(material.texture_diffuse, texCoords));
+	vec3 diffuse = light.diffuse * diff * vec3(texture(material.texture_diffuse, texCoords));
+	vec3 specular = light.specular * spec * vec3(texture(material.texture_specular, texCoords));
 
 	return (ambient + diffuse + specular);
 }
@@ -86,9 +85,9 @@ vec3 CalculatePointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewD
 	float attenuation = 1.0 / (light.constant + light.linear * distance +
 							light.quadratic * (distance * distance));
 
-	vec3 ambient = light.ambient * vec3(texture(material.diffuse, texCoords));
-	vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, texCoords));
-	vec3 specular = light.specular * spec * vec3(texture(material.specular, texCoords));
+	vec3 ambient = light.ambient * vec3(texture(material.texture_diffuse, texCoords));
+	vec3 diffuse = light.diffuse * diff * vec3(texture(material.texture_diffuse, texCoords));
+	vec3 specular = light.specular * spec * vec3(texture(material.texture_specular, texCoords));
 
 	ambient *= attenuation;
 	diffuse *= attenuation;

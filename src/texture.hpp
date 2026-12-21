@@ -12,11 +12,14 @@ private:
 	int m_width, m_height, m_BPP;
 
 public:
-	Texture(const std::string& path);
+	Texture(const std::string& path, const std::string& type);
 	~Texture();
 
 	void Bind(unsigned int slot = 0) const;
 	void Unbind() const;
+
+	// diffuse or specular
+	std::string Type;
 };
 
 #endif // TEX_HPP

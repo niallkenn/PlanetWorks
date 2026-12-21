@@ -9,6 +9,7 @@
 #include "vertexBuffer.hpp"
 #include "indexBuffer.hpp"
 #include "texture.hpp"
+#include "mesh.hpp"
 
 constexpr float WINDOW_WIDTH = 1280.0f;
 constexpr float WINDOW_HEIGHT = 720.0f;
@@ -30,9 +31,6 @@ bool Application::Init()
 	m_deltaTime = 0.0f;
 	m_lastTime = 0.0f;
 
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
 	glEnable(GL_DEPTH_TEST);
 
 	return true;
@@ -40,59 +38,58 @@ bool Application::Init()
 
 void Application::Run()
 {
-	float vertices[] = {
-		// positions          // normals           // texture coords
+	std::vector<float> vertices = {
+		// Back face (-Z)
 		-0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  0.0f, 0.0f,
 		 0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  1.0f, 0.0f,
 		 0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  1.0f, 1.0f,
-		 0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  1.0f, 1.0f,
 		-0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  0.0f, 1.0f,
-		-0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  0.0f, 0.0f,
 
-		-0.5f, -0.5f,  0.5f,  0.0f,  0.0f, 1.0f,   0.0f, 0.0f,
-		 0.5f, -0.5f,  0.5f,  0.0f,  0.0f, 1.0f,   1.0f, 0.0f,
-		 0.5f,  0.5f,  0.5f,  0.0f,  0.0f, 1.0f,   1.0f, 1.0f,
-		 0.5f,  0.5f,  0.5f,  0.0f,  0.0f, 1.0f,   1.0f, 1.0f,
-		-0.5f,  0.5f,  0.5f,  0.0f,  0.0f, 1.0f,   0.0f, 1.0f,
-		-0.5f, -0.5f,  0.5f,  0.0f,  0.0f, 1.0f,   0.0f, 0.0f,
+		// Front face (+Z)
+		-0.5f, -0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  0.0f, 0.0f,
+		 0.5f, -0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  1.0f, 0.0f,
+		 0.5f,  0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  1.0f, 1.0f,
+		-0.5f,  0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  0.0f, 1.0f,
 
+		// Left face (-X)
 		-0.5f,  0.5f,  0.5f, -1.0f,  0.0f,  0.0f,  1.0f, 0.0f,
 		-0.5f,  0.5f, -0.5f, -1.0f,  0.0f,  0.0f,  1.0f, 1.0f,
 		-0.5f, -0.5f, -0.5f, -1.0f,  0.0f,  0.0f,  0.0f, 1.0f,
-		-0.5f, -0.5f, -0.5f, -1.0f,  0.0f,  0.0f,  0.0f, 1.0f,
 		-0.5f, -0.5f,  0.5f, -1.0f,  0.0f,  0.0f,  0.0f, 0.0f,
-		-0.5f,  0.5f,  0.5f, -1.0f,  0.0f,  0.0f,  1.0f, 0.0f,
 
+		// Right face (+X)
 		 0.5f,  0.5f,  0.5f,  1.0f,  0.0f,  0.0f,  1.0f, 0.0f,
 		 0.5f,  0.5f, -0.5f,  1.0f,  0.0f,  0.0f,  1.0f, 1.0f,
 		 0.5f, -0.5f, -0.5f,  1.0f,  0.0f,  0.0f,  0.0f, 1.0f,
-		 0.5f, -0.5f, -0.5f,  1.0f,  0.0f,  0.0f,  0.0f, 1.0f,
 		 0.5f, -0.5f,  0.5f,  1.0f,  0.0f,  0.0f,  0.0f, 0.0f,
-		 0.5f,  0.5f,  0.5f,  1.0f,  0.0f,  0.0f,  1.0f, 0.0f,
 
-		-0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,  0.0f, 1.0f,
-		 0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,  1.0f, 1.0f,
-		 0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,  1.0f, 0.0f,
-		 0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,  1.0f, 0.0f,
-		-0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,  0.0f, 0.0f,
-		-0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,  0.0f, 1.0f,
+		 // Bottom face (-Y)
+		 -0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,  0.0f, 1.0f,
+		  0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,  1.0f, 1.0f,
+		  0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,  1.0f, 0.0f,
+		 -0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,  0.0f, 0.0f,
 
-		-0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,  0.0f, 1.0f,
-		 0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,  1.0f, 1.0f,
-		 0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,  1.0f, 0.0f,
-		 0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,  1.0f, 0.0f,
-		-0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,  0.0f, 0.0f,
-		-0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,  0.0f, 1.0f
+		 // Top face (+Y)
+		 -0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,  0.0f, 1.0f,
+		  0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,  1.0f, 1.0f,
+		  0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,  1.0f, 0.0f,
+		 -0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,  0.0f, 0.0f
 	};
 
-	VertexArray va;
-	VertexBuffer vb(vertices, 6 * 6 * 8 * sizeof(float));
-
-	VertexBufferLayout layout;
-	layout.Push<float>(3);
-	layout.Push<float>(3);
-	layout.Push<float>(2);
-	va.AddBuffer(vb, layout);
+	std::vector<unsigned int> indices = {
+		// Back
+		0, 1, 2,  2, 3, 0,
+		// Front
+		4, 5, 6,  6, 7, 4,
+		// Left
+		8, 9, 10, 10, 11, 8,
+		// Right
+		12, 13, 14, 14, 15, 12,
+		// Bottom
+		16, 17, 18, 18, 19, 16,
+		// Top
+		20, 21, 22, 22, 23, 20
+	};
 
 	Shader shader("src/vertexShader.glsl", "src/fragmentShader.glsl");
 	shader.build();
@@ -100,18 +97,30 @@ void Application::Run()
 	Shader lightShader("src/vertexShader.glsl", "src/lightFragmentShader.glsl");
 	lightShader.build();
 
-	Texture texture("resources/textures/container2.png");
-	Texture texture_specular("resources/textures/container2_specular.png");
-	Texture texture_emission("resources/textures/container2_emission.png");
+	Texture texture("resources/textures/container2.png", "texture_diffuse");
+	Texture texture_specular("resources/textures/container2_specular.png", "texture_specular");
 
-	texture.Bind(0);
-	texture_specular.Bind(1);
-	texture_emission.Bind(2);
+	std::vector<Texture> textures;
+	textures.push_back(texture);
+	textures.push_back(texture_specular);
+
+	std::vector<Vertex> verticesv;
+
+	for (int i = 0; i < vertices.size() - 7; i += 8)
+	{
+		Vertex v;
+		v.Position = { vertices[i + 0], vertices[i + 1], vertices[i + 2] };
+		v.Normal = { vertices[i + 3], vertices[i + 4], vertices[i + 5] };
+		v.TexCoords = { vertices[i + 6], vertices[i + 7] };
+		verticesv.push_back(v);
+	}
+
+	Mesh cube(verticesv, indices, textures);
 
 	glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
 
-	m_camera.Position = glm::vec3(4.0f, 2.0f, 4.0f);
-	glm::vec3 direction = glm::normalize(-m_camera.Position);
+	m_camera.Position = glm::vec3(13.0f, 2.0f, 4.0f);
+	glm::vec3 direction = glm::normalize(lightPos-m_camera.Position);
 
 	float yaw = glm::degrees(atan2(direction.z, direction.x));
 	float pitch = glm::degrees(asin(direction.y));
@@ -148,10 +157,9 @@ void Application::Run()
 		ProcessInput();
 
 		shader.use();
-		va.Bind();
 
 		glm::mat4 model = glm::mat4(1.0f);
-		model = glm::translate(model, glm::vec3(15.0f, 0.0f, 15.0f));
+		model = glm::translate(model, glm::vec3(5.0f, -1.0f, 3.0f));
 		
 		glm::mat4 view = m_camera.GetViewMatrix();
 
@@ -171,10 +179,10 @@ void Application::Run()
 		
 		shader.setFloat("material.shininess", 0.4f * 128.0f);
 
-		glm::vec3 lightColor(1.0f, 0.0f, 0.0f);
-		float lightIntensity = 1.0f;
+		glm::vec3 lightColor(0.1f, 0.9f, 0.4f);
+		float lightIntensity = 0.8f;
 
-		glm::vec3 ambientColor = lightColor * 0.2f * lightIntensity;
+		glm::vec3 ambientColor = lightColor * 0.1f * lightIntensity;
 		glm::vec3 diffuseColor = lightColor * lightIntensity;
 		glm::vec3 specularColor = lightColor * lightIntensity;	
 
@@ -187,8 +195,8 @@ void Application::Run()
 		shader.setFloat("pointLights[0].quadratic", 0.00075f);
 
 		shader.setVec3("dirLight.direction", glm::vec3(0.0f, -1.0f, 0.0f));
-		shader.setVec3("dirLight.ambient", glm::vec3(0.15f));
-		shader.setVec3("dirLight.diffuse", glm::vec3(0.65f));
+		shader.setVec3("dirLight.ambient", glm::vec3(0.2f));
+		shader.setVec3("dirLight.diffuse", glm::vec3(0.7f));
 		shader.setVec3("dirLight.specular", glm::vec3(1.0f));
 
 		shader.setInt("numPointLights", 1);
@@ -196,20 +204,20 @@ void Application::Run()
 		glClearColor(0.2f, 0.2f, 0.2f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		glDrawArrays(GL_TRIANGLES, 0, 36);
+		cube.Draw(shader);
 
 		lightShader.use();
 
 		model = glm::mat4(1.0f);
 		model = glm::translate(model, lightPos);
 		model = glm::scale(model, glm::vec3(0.1f));
-#
+
 		lightShader.setMat4("model", model);
 		lightShader.setMat4("view", view);
 		lightShader.setMat4("projection", projection);
 		lightShader.setVec3("lightColour", lightColor);
 
-		glDrawArrays(GL_TRIANGLES, 0, 36);
+		cube.Draw(lightShader);
 
 		m_window.Update();
 	}

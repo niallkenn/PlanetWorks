@@ -2,8 +2,8 @@
 #include "texture.hpp"
 #include "stb_image.hpp"
 
-Texture::Texture(const std::string& path)
-	: m_ID(0), m_filePath(path), m_localBuffer(nullptr), m_width(0), m_height(0), m_BPP(0)
+Texture::Texture(const std::string& path, const std::string& type)
+	: m_ID(0), m_filePath(path), m_localBuffer(nullptr), m_width(0), m_height(0), m_BPP(0), Type(type)
 {
 	// flip texture because opengl is weird, bottom left is 0, 0 not 0, height
 	stbi_set_flip_vertically_on_load(true);
@@ -28,7 +28,7 @@ Texture::Texture(const std::string& path)
 
 Texture::~Texture()
 {
-	glDeleteTextures(1, &m_ID);
+	
 }
 
 void Texture::Bind(unsigned int slot) const
