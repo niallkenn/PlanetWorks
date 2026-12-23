@@ -34,7 +34,7 @@ uniform vec3 viewPos;
 uniform Material material;
 uniform DirLight dirLight;
 uniform PointLight pointLights[MAX_POINT_LIGHTS];
-uniform int numPointLights;
+uniform int numPointLights = 0;
 
 in vec3 Normal;
 in vec3 FragPos;

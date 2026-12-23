@@ -9,21 +9,22 @@
 class Application
 {
 private:
-	void CalculateDeltaTime();
+	void calculateDeltaTime();
 
-	bool m_running = false;
-	Window m_window {};
-	Camera m_camera {};
+	bool m_running;
+	Window m_window;
+	Camera m_camera;
 
 	float m_deltaTime;
 	float m_lastTime;
 
 public:
-	bool Init();
-	void Run();
-	void Shutdown();
-	void ProcessInput();
+	Application();
 
+	~Application() = default;
+
+	void run();
+	void processInput();
 };
 
 #endif // APP_HPP

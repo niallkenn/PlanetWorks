@@ -1,22 +1,19 @@
 #include "model.hpp"
 #include <iostream>
+#include <utility>
 
-void Model::Draw(Shader& shader)
+void Model::draw(Shader& shader)
 {
 	for (int i = 0; i < m_meshes.size(); i++)
 	{
-		std::cout << "Calling mesh Draw..." << std::endl;
-
-		m_meshes[i].Draw(shader);
-
-		std::cout << "Finished mesh Draw!" << std::endl;
+		m_meshes[i].draw(shader);
 	}
 }
 
-void Model::loadModel(std::string path)
+void Model::loadModel(const std::string& path)
 {
 	Assimp::Importer import;
-	const aiScene* scene = import.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs | aiProcess_GenSmoothNormals);
+	const aiScene* scene = import.ReadFile(path, aiProcess_Triangulate | aiProcess_GenSmoothNormals);
 
 	std::cout << "Model path: " << path << std::endl;
 
@@ -82,7 +79,7 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 			vertex.Normal = glm::vec3(0.0f);
 		}
 
-		if (mesh->mTextureCoords[0])
+		if (mesh->HasTextureCoords(0))
 		{
 			glm::vec2 vec;
 
@@ -107,18 +104,19 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 		}
 	}
 
-	if (mesh->mMaterialIndex >= 0)
+	if (mesh->mMaterialIndex < scene->mNumMaterials)
 	{
 		aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
-		
+
 		textures.push_back(loadMaterialTexture(material, aiTextureType_DIFFUSE, "texture_diffuse"));
+
 		textures.push_back(loadMaterialTexture(material, aiTextureType_SPECULAR, "texture_specular"));
 	}
 
 	std::cout << "Vertices: " << vertices.size() << std::endl;
 	std::cout << "Indices: " << indices.size() << std::endl;
 
-	return Mesh(vertices, indices, textures);
+	return Mesh(std::move(vertices), std::move(indices), std::move(textures));
 }
 
 Texture Model::loadMaterialTexture(aiMaterial* mat, aiTextureType type, std::string typeName)
@@ -130,10 +128,8 @@ Texture Model::loadMaterialTexture(aiMaterial* mat, aiTextureType type, std::str
 		return Texture("resources/textures/" + typeName + "_base.png", typeName);
 	}
 
-	Texture texture(
+	return Texture(
 		m_directory + "/" + std::string(str.C_Str()),
 		typeName
 	);
-
-	return texture;
 }

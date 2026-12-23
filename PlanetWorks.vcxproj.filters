@@ -71,31 +71,7 @@
     <ClInclude Include="dependencies\GLFW\include\GLFW\glfw3native.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\application.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\shader.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\window.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\texture.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="dependencies\STB_IMAGE\include\stb_image.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\vertexBuffer.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\indexBuffer.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\vertexArray.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\vertexBufferLayout.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="dependencies\GLM\glm\detail\_features.hpp">
@@ -968,9 +944,6 @@
     <ClInclude Include="dependencies\GLM\glm\vector_relational.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\camera.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="dependencies\ASSIMP\include\assimp\Compiler\poppack1.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1214,13 +1187,40 @@
     <ClInclude Include="dependencies\ASSIMP\include\assimp\ZipArchiveIOSystem.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\vertex.hpp">
+    <ClInclude Include="src\include\application.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\mesh.hpp">
+    <ClInclude Include="src\include\camera.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\model.hpp">
+    <ClInclude Include="src\include\indexBuffer.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\mesh.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\model.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\shader.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\texture.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\vertex.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\vertexArray.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\vertexBuffer.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\vertexBufferLayout.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\window.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -1230,8 +1230,6 @@
     <Library Include="dependencies\ASSIMP\lib\zlibstaticd.lib" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\vertexShader.glsl" />
-    <None Include="src\fragmentShader.glsl" />
     <None Include="dependencies\GLM\glm\detail\func_common.inl">
       <Filter>Header Files</Filter>
     </None>
@@ -1652,7 +1650,6 @@
     <None Include="dependencies\GLM\glm\gtx\wrap.inl">
       <Filter>Header Files</Filter>
     </None>
-    <None Include="src\lightFragmentShader.glsl" />
     <None Include="dependencies\ASSIMP\include\assimp\color4.inl">
       <Filter>Header Files</Filter>
     </None>
@@ -1684,8 +1681,11 @@
     <None Include="dependencies\ASSIMP\lib\cmake\assimp-6.0\assimpTargets.cmake" />
     <None Include="dependencies\ASSIMP\lib\cmake\assimp-6.0\assimpTargets-debug.cmake" />
     <None Include="dependencies\ASSIMP\bin\assimp-vc145-mtd.dll" />
-    <None Include="resources\models\monkey.mtl" />
-    <None Include="resources\models\monkey.obj" />
+    <None Include="resources\models\monkey\monkey.mtl" />
+    <None Include="resources\models\monkey\monkey.obj" />
+    <None Include="src\shaders\fragmentShader.glsl" />
+    <None Include="src\shaders\lightFragmentShader.glsl" />
+    <None Include="src\shaders\vertexShader.glsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="resources\textures\monkey.png">
@@ -1698,6 +1698,18 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="resources\textures\monkeyFilled.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\texture_diffuse_base.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\texture_specular_base.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\models\monkey\monkey_diffuse.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\models\monkey\monkey_specular.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

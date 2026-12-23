@@ -5,6 +5,45 @@
 #include <glm/gtc/type_ptr.hpp>
 #include "shader.hpp"
 
+Shader::Shader(const char* vertexPath, const char* fragmentPath)
+	: m_ID(0), m_vertexPath(vertexPath), m_fragmentPath(fragmentPath)
+{
+
+}
+
+Shader::~Shader()
+{
+	if (m_ID != 0)
+		glDeleteProgram(m_ID);
+}
+
+Shader::Shader(Shader&& other) noexcept
+	: m_ID(other.m_ID), m_vertexPath(other.m_vertexPath), m_fragmentPath(other.m_fragmentPath)
+{
+	other.m_ID = 0;
+	other.m_vertexPath = nullptr;
+	other.m_fragmentPath = nullptr;
+}
+
+Shader& Shader::operator=(Shader&& other) noexcept
+{
+	if (this != &other)
+	{
+		if (m_ID != 0)
+			glDeleteProgram(m_ID);
+
+		m_ID = other.m_ID;
+		m_vertexPath = other.m_vertexPath;
+		m_fragmentPath = other.m_fragmentPath;
+
+		other.m_ID = 0;
+		other.m_vertexPath = nullptr;
+		other.m_fragmentPath = nullptr;
+	}
+
+	return *this;
+}
+
 int Shader::getUniformLocation(const std::string& name) const
 {
 	return glGetUniformLocation(m_ID, name.c_str());

@@ -6,10 +6,7 @@ int main()
 {
 	Application app;
 
-	if (!app.Init()) return -1;
-
-	app.Run();
-	app.Shutdown();
+	app.run();
 
 	return 0;
 }

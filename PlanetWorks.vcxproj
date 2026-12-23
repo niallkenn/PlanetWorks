@@ -93,7 +93,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include;$(ProjectDir)src\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -115,7 +115,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include;$(ProjectDir)src\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -135,7 +135,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include;$(ProjectDir)src\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -157,7 +157,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)dependencies\GLFW\include;$(ProjectDir)dependencies\GLAD\include;$(ProjectDir)dependencies\STB_IMAGE\include;$(ProjectDir)dependencies\GLM\;$(ProjectDir)dependencies\ASSIMP\include;$(ProjectDir)src\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -563,18 +563,18 @@
     <ClInclude Include="dependencies\GLM\glm\vec4.hpp" />
     <ClInclude Include="dependencies\GLM\glm\vector_relational.hpp" />
     <ClInclude Include="dependencies\STB_IMAGE\include\stb_image.hpp" />
-    <ClInclude Include="src\application.hpp" />
-    <ClInclude Include="src\camera.hpp" />
-    <ClInclude Include="src\indexBuffer.hpp" />
-    <ClInclude Include="src\mesh.hpp" />
-    <ClInclude Include="src\model.hpp" />
-    <ClInclude Include="src\shader.hpp" />
-    <ClInclude Include="src\texture.hpp" />
-    <ClInclude Include="src\vertex.hpp" />
-    <ClInclude Include="src\vertexArray.hpp" />
-    <ClInclude Include="src\vertexBuffer.hpp" />
-    <ClInclude Include="src\vertexBufferLayout.hpp" />
-    <ClInclude Include="src\window.hpp" />
+    <ClInclude Include="src\include\application.hpp" />
+    <ClInclude Include="src\include\camera.hpp" />
+    <ClInclude Include="src\include\indexBuffer.hpp" />
+    <ClInclude Include="src\include\mesh.hpp" />
+    <ClInclude Include="src\include\model.hpp" />
+    <ClInclude Include="src\include\shader.hpp" />
+    <ClInclude Include="src\include\texture.hpp" />
+    <ClInclude Include="src\include\vertex.hpp" />
+    <ClInclude Include="src\include\vertexArray.hpp" />
+    <ClInclude Include="src\include\vertexBuffer.hpp" />
+    <ClInclude Include="src\include\vertexBufferLayout.hpp" />
+    <ClInclude Include="src\include\window.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="dependencies\ASSIMP\lib\assimp-vc145-mtd.lib" />
@@ -737,19 +737,23 @@
     <None Include="dependencies\GLM\glm\gtx\vector_angle.inl" />
     <None Include="dependencies\GLM\glm\gtx\vector_query.inl" />
     <None Include="dependencies\GLM\glm\gtx\wrap.inl" />
-    <None Include="resources\models\monkey.mtl" />
-    <None Include="src\fragmentShader.glsl" />
-    <None Include="src\lightFragmentShader.glsl" />
-    <None Include="src\vertexShader.glsl" />
+    <None Include="resources\models\monkey\monkey.mtl" />
+    <None Include="src\shaders\fragmentShader.glsl" />
+    <None Include="src\shaders\lightFragmentShader.glsl" />
+    <None Include="src\shaders\vertexShader.glsl" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="resources\models\monkey\monkey_diffuse.png" />
+    <Image Include="resources\models\monkey\monkey_specular.png" />
     <Image Include="resources\textures\container2.png" />
     <Image Include="resources\textures\container2_specular.png" />
     <Image Include="resources\textures\monkey.png" />
     <Image Include="resources\textures\monkeyFilled.png" />
+    <Image Include="resources\textures\texture_diffuse_base.png" />
+    <Image Include="resources\textures\texture_specular_base.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="resources\models\monkey.obj">
+    <None Include="resources\models\monkey\monkey.obj">
       <FileType>Document</FileType>
     </None>
   </ItemGroup>

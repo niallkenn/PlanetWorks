@@ -1,5 +1,4 @@
 #include "vertexArray.hpp"
-#include <iostream>
 
 VertexArray::VertexArray()
 	: m_ID(0)
@@ -9,14 +8,35 @@ VertexArray::VertexArray()
 
 VertexArray::~VertexArray()
 {
-	std::cout << "Destroying VAO: " << m_ID << std::endl;
-	glDeleteVertexArrays(1, &m_ID);
+	if (m_ID != 0)
+		glDeleteVertexArrays(1, &m_ID);
 }
 
-void VertexArray::AddBuffer(const VertexBuffer& vb, const VertexBufferLayout& layout)
+VertexArray::VertexArray(VertexArray&& other) noexcept
+	: m_ID(other.m_ID)
 {
-	Bind();
-	vb.Bind();
+	other.m_ID = 0;
+}
+
+VertexArray& VertexArray::operator=(VertexArray&& other) noexcept
+{
+	if (this != &other)
+	{
+		if (m_ID != 0)
+			glDeleteVertexArrays(1, &m_ID);
+
+		m_ID = other.m_ID;
+
+		other.m_ID = 0;
+	}
+
+	return *this;
+}
+
+void VertexArray::addBuffer(const VertexBuffer& vb, const VertexBufferLayout& layout)
+{
+	bind();
+	vb.bind();
 	const std::vector<VertexBufferElement>& elements = layout.GetElements();
 	unsigned int offset = 0;
 	
@@ -30,12 +50,12 @@ void VertexArray::AddBuffer(const VertexBuffer& vb, const VertexBufferLayout& la
 	}
 }
 
-void VertexArray::Bind() const
+void VertexArray::bind() const
 {
 	glBindVertexArray(m_ID);
 }
 
-void VertexArray::Unbind() const
+void VertexArray::unbind() const
 {
 	glBindVertexArray(0);
 }

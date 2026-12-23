@@ -14,7 +14,7 @@
 constexpr float WINDOW_WIDTH = 1280.0f;
 constexpr float WINDOW_HEIGHT = 720.0f;
 
-void Application::CalculateDeltaTime()
+void Application::calculateDeltaTime()
 {
 	float currentTime = (float)glfwGetTime();
 
@@ -22,69 +22,54 @@ void Application::CalculateDeltaTime()
 	m_lastTime = currentTime;
 }
 
-bool Application::Init()
+Application::Application()
+	: m_running(true), m_window(1280, 720, "PlanetWorks"), m_camera(), m_deltaTime(0.0f), m_lastTime(0.0f)
 {
-	m_running = true;
-	
-	if (!m_window.Create(1280, 720, "PlanetWorks")) return false;
-
-	m_deltaTime = 0.0f;
-	m_lastTime = 0.0f;
-
 	glEnable(GL_DEPTH_TEST);
-
-	return true;
 }
 
-void Application::Run()
+void Application::run()
 {
-	Shader shader("src/vertexShader.glsl", "src/fragmentShader.glsl");
+	Shader shader("src/shaders/vertexShader.glsl", "src/shaders/fragmentShader.glsl");
 	shader.build();
 
-	Model monkey("resources/models/monkey.obj");
+	Model monkey("resources/models/monkey/monkey.obj");
 
 	glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
-
-	m_camera.Position = glm::vec3(13.0f, 2.0f, 4.0f);
-	glm::vec3 direction = glm::normalize(-m_camera.Position);
-
-	float yaw = glm::degrees(atan2(direction.z, direction.x));
-	float pitch = glm::degrees(asin(direction.y));
-
-	m_camera.SetDirection(yaw, pitch);
 
 	shader.use();
 	shader.setVec3("pointLights[0].position", lightPos);
 
-	while (m_running && !m_window.ShouldClose())
+	while (m_running && !m_window.shouldClose())
 	{
-		CalculateDeltaTime();
+		calculateDeltaTime();
 
-		if (m_window.mouse_moved)
+		if (m_window.mouseMoved)
 		{
-			glm::vec2 mousePos = m_window.mouse_position;
+			glm::vec2 mousePos = m_window.mousePosition;
 
-			float xoffset = mousePos.x - m_window.last_mouse_position.x;
-			float yoffset = m_window.last_mouse_position.y - mousePos.y;
+			float xoffset = mousePos.x - m_window.lastMousePosition.x;
+			float yoffset = m_window.lastMousePosition.y - mousePos.y;
 
-			m_window.last_mouse_position = glm::vec2(mousePos.x, mousePos.y);
+			m_window.lastMousePosition = glm::vec2(mousePos.x, mousePos.y);
 
 			m_camera.ProcessMouseMovement(xoffset, yoffset);
 
-			m_window.mouse_moved = false;
+			m_window.mouseMoved = false;
 		}
 
-		if (m_window.scroll_offset != 0.0f)
+		if (m_window.scrollOffset != 0.0f)
 		{
-			m_camera.ProcessMouseScroll(m_window.scroll_offset);
-			m_window.scroll_offset = 0.0f;
+			m_camera.ProcessMouseScroll(m_window.scrollOffset);
+			m_window.scrollOffset = 0.0f;
 		}
 
-		ProcessInput();
+		processInput();
 
 		shader.use();
 
 		glm::mat4 model = glm::mat4(1.0f);
+		model = glm::scale(model, glm::vec3(0.5f));
 
 		glm::mat4 view = m_camera.GetViewMatrix();
 
@@ -101,76 +86,53 @@ void Application::Run()
 		
 		shader.setFloat("material.shininess", 0.4f * 128.0f);
 
-		glm::vec3 lightColor(0.1f, 0.9f, 0.4f);
-		float lightIntensity = 0.8f;
-
-		glm::vec3 ambientColor = lightColor * 0.1f * lightIntensity;
-		glm::vec3 diffuseColor = lightColor * lightIntensity;
-		glm::vec3 specularColor = lightColor * lightIntensity;	
-
-		shader.setVec3("pointLights[0].ambient", ambientColor);
-		shader.setVec3("pointLights[0].diffuse", diffuseColor);
-		shader.setVec3("pointLights[0].specular", specularColor);
-
-		shader.setFloat("pointLights[0].constant", 1.0f);
-		shader.setFloat("pointLights[0].linear", 0.045f);
-		shader.setFloat("pointLights[0].quadratic", 0.00075f);
-
-		shader.setVec3("dirLight.direction", glm::vec3(0.0f, -1.0f, 0.0f));
+		shader.setVec3("dirLight.direction", glm::vec3(0.0f, 0.0f, -1.0f));
 		shader.setVec3("dirLight.ambient", glm::vec3(0.2f));
 		shader.setVec3("dirLight.diffuse", glm::vec3(0.7f));
 		shader.setVec3("dirLight.specular", glm::vec3(1.0f));
 
-		shader.setInt("numPointLights", 1);
-
 		glClearColor(0.2f, 0.2f, 0.2f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		monkey.Draw(shader);
+		monkey.draw(shader);
 
-		m_window.Update();
+		m_window.update();
 	}
 }
 
-void Application::Shutdown()
+void Application::processInput()
 {
-	m_window.Destroy();
-	m_running = false;
-} 
-
-void Application::ProcessInput()
-{
-	if (m_window.IsKeyPressed(GLFW_KEY_W))
+	if (m_window.isKeyPressed(GLFW_KEY_W))
 	{
 		m_camera.MoveForward(m_deltaTime);
 	}
 
-	if (m_window.IsKeyPressed(GLFW_KEY_S))
+	if (m_window.isKeyPressed(GLFW_KEY_S))
 	{
 		m_camera.MoveBackward(m_deltaTime);
 	}
 
-	if (m_window.IsKeyPressed(GLFW_KEY_D))
+	if (m_window.isKeyPressed(GLFW_KEY_D))
 	{
 		m_camera.MoveRight(m_deltaTime);
 	}
 
-	if (m_window.IsKeyPressed(GLFW_KEY_A))
+	if (m_window.isKeyPressed(GLFW_KEY_A))
 	{
 		m_camera.MoveLeft(m_deltaTime);
 	}
 
-	if (m_window.IsKeyPressed(GLFW_KEY_SPACE))
+	if (m_window.isKeyPressed(GLFW_KEY_SPACE))
 	{
 		m_camera.MoveUp(m_deltaTime);
 	}
 
-	if (m_window.IsKeyPressed(GLFW_KEY_LEFT_ALT))
+	if (m_window.isKeyPressed(GLFW_KEY_LEFT_ALT))
 	{
 		m_camera.MoveDown(m_deltaTime);
 	}
 
-	if (m_window.IsKeyPressed(GLFW_KEY_ESCAPE))
+	if (m_window.isKeyPressed(GLFW_KEY_ESCAPE))
 	{
 		m_running = false;
 	}

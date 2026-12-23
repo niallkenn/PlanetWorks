@@ -8,17 +8,23 @@
 class Shader
 {
 private:
+	unsigned int m_ID = 0;
+	const char* m_vertexPath;
+	const char* m_fragmentPath;
+
 	std::string readShaderCode(const char* path) const;
 	unsigned int compileShader(GLenum type, const char* shaderCode) const;
 	int getUniformLocation(const std::string& name) const;
 public:
-	// program ID
-	unsigned int m_ID;
-	const char* m_vertexPath;
-	const char* m_fragmentPath;
+	Shader(const char* vertexPath, const char* fragmentPath);
 
-	Shader(const char* vertexPath, const char* fragmentPath) : 
-		m_ID(0), m_vertexPath(vertexPath), m_fragmentPath(fragmentPath) {}
+	~Shader();
+
+	Shader(const Shader& other) = delete;
+	Shader& operator=(const Shader& other) = delete;
+
+	Shader(Shader&& other) noexcept;
+	Shader& operator=(Shader&& other) noexcept;
 
 	void use();
 	bool build();

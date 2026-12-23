@@ -15,18 +15,18 @@ private:
 	std::vector<Mesh> m_meshes;
 	std::string m_directory;
 
-	void loadModel(std::string path);
+	void loadModel(const std::string& path);
 	void processNode(aiNode* node, const aiScene* scene);
 	Mesh processMesh(aiMesh* mesh, const aiScene* scene);
 	Texture loadMaterialTexture(aiMaterial* mat, aiTextureType type, std::string typeName);
 
 public:
-	Model(std::string path)
+	Model(const std::string& path)
 	{
 		loadModel(path);
 	}
 
-	void Draw(Shader& shader);
+	void draw(Shader& shader);
 };
 
 #endif

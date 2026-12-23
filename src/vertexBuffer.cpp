@@ -9,21 +9,41 @@ VertexBuffer::VertexBuffer(const void* data, unsigned int size)
 	glBindBuffer(GL_ARRAY_BUFFER, m_ID);
 	glBufferData(GL_ARRAY_BUFFER, size, data, GL_STATIC_DRAW);
 
-	Unbind();
+	unbind();
 }
 
 VertexBuffer::~VertexBuffer()
 {
-	std::cout << "Destroying VBO: " << m_ID << std::endl;
-	glDeleteBuffers(1, &m_ID);
+	if (m_ID != 0)
+		glDeleteBuffers(1, &m_ID);
 }
 
-void VertexBuffer::Bind() const
+VertexBuffer::VertexBuffer(VertexBuffer&& other) noexcept
+	: m_ID(other.m_ID)
+{
+	other.m_ID = 0;
+}
+
+VertexBuffer& VertexBuffer::operator=(VertexBuffer&& other) noexcept
+{
+	if (this != &other)
+	{
+		if (m_ID != 0)
+			glDeleteBuffers(1, &m_ID);
+
+		m_ID = other.m_ID;
+		other.m_ID = 0;
+	}
+
+	return *this;
+}
+
+void VertexBuffer::bind() const
 {
 	glBindBuffer(GL_ARRAY_BUFFER, m_ID);
 }
 
-void VertexBuffer::Unbind() const
+void VertexBuffer::unbind() const
 {
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 }

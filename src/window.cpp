@@ -15,19 +15,19 @@ void window_mouse_callback(GLFWwindow* window, double xpos, double ypos)
 
 	if (instance)
 	{
-		if (instance->first_mouse_move)
+		if (instance->firstMouseMove)
 		{
-			instance->last_mouse_position.x = (float)xpos;
-			instance->last_mouse_position.y = (float)ypos;
-			instance->first_mouse_move = false;
+			instance->lastMousePosition.x = (float)xpos;
+			instance->lastMousePosition.y = (float)ypos;
+			instance->firstMouseMove = false;
 		}
 
-		instance->mouse_position = glm::vec2(
+		instance->mousePosition = glm::vec2(
 			(float)xpos,
 			(float)ypos
 		);
 
-		instance->mouse_moved = true;
+		instance->mouseMoved = true;
 	}
 }
 
@@ -40,11 +40,49 @@ void window_scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 
 	if (instance)
 	{
-		instance->scroll_offset += (float)yoffset;
+		instance->scrollOffset += (float)yoffset;
 	}
 }
 
-bool Window::Create(int width, int height, const char* title)
+Window::Window(int width, int height, const char* title)
+	: m_windowPtr(nullptr), m_firstMove(true), mousePosition(glm::vec2(0.0f)), lastMousePosition(glm::vec2(0.0f)), mouseMoved(false),
+	firstMouseMove(true), scrollOffset(0.0f)
+{
+	this->create(width, height, title);
+}
+
+Window::~Window()
+{
+	m_windowPtr = nullptr;
+}
+
+Window::Window(Window&& other) noexcept
+	: m_windowPtr(other.m_windowPtr), m_firstMove(std::move(other.m_firstMove)), mousePosition(std::move(other.mousePosition)),
+	lastMousePosition(std::move(other.lastMousePosition)), mouseMoved(std::move(other.mouseMoved)),
+	firstMouseMove(std::move(other.firstMouseMove)), scrollOffset(std::move(other.scrollOffset))
+{
+
+}
+
+Window& Window::operator=(Window&& other) noexcept
+{
+	if (this != &other)
+	{	
+		m_windowPtr = other.m_windowPtr;
+		m_firstMove = other.m_firstMove;
+		mousePosition = other.mousePosition;
+		lastMousePosition = other.lastMousePosition;
+		mouseMoved = other.mouseMoved;
+		firstMouseMove = other.firstMouseMove;
+		scrollOffset = other.scrollOffset;
+
+		other.m_windowPtr = nullptr;
+	}
+
+	return *this;
+}
+
+bool Window::create(int width, int height, const char* title)
 {
 	if (!glfwInit())
 	{
@@ -52,22 +90,22 @@ bool Window::Create(int width, int height, const char* title)
 		return false;
 	}
 
-	m_window_ptr = glfwCreateWindow(width, height, title, NULL, NULL);
+	m_windowPtr = glfwCreateWindow(width, height, title, NULL, NULL);
 
-	if (!m_window_ptr)
+	if (!m_windowPtr)
 	{
 		std::cerr << "ERROR::WINDOW::FAILED_TO_CREATE" << std::endl;
-		Destroy();
+		destroy();
 		return false;
 	}
 
 	// Creates an opengl context attached to the window
-	glfwMakeContextCurrent(m_window_ptr);
+	glfwMakeContextCurrent(m_windowPtr);
 
 	// Init glad first
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
 	{
-		Destroy();
+		destroy();
 		std::cerr << "ERROR::GLAD::FAILED_TO_INIT" << std::endl;
 		return false;
 	}
@@ -75,42 +113,42 @@ bool Window::Create(int width, int height, const char* title)
 	glViewport(0, 0, width, height);
 
 	// Tell glfw what function is called when window is resized
-	glfwSetFramebufferSizeCallback(m_window_ptr, window_framebuffer_size_callback);
-	glfwSetWindowUserPointer(m_window_ptr, this);
-	glfwSetCursorPosCallback(m_window_ptr, window_mouse_callback);
-	glfwSetScrollCallback(m_window_ptr, window_scroll_callback);
+	glfwSetFramebufferSizeCallback(m_windowPtr, window_framebuffer_size_callback);
+	glfwSetWindowUserPointer(m_windowPtr, this);
+	glfwSetCursorPosCallback(m_windowPtr, window_mouse_callback);
+	glfwSetScrollCallback(m_windowPtr, window_scroll_callback);
 
-	glfwSetInputMode(m_window_ptr, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	glfwSetInputMode(m_windowPtr, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
 	return true;
 }
 
-void Window::Update()
+void Window::update()
 {
 	// Processes pending events, like window resize, calls callback functions etc
 	glfwPollEvents();
 
 	// Swaps the front and back buffers of the window
-	glfwSwapBuffers(m_window_ptr);
+	glfwSwapBuffers(m_windowPtr);
 }
 
-void Window::Destroy()
+void Window::destroy()
 {
-	if (m_window_ptr)
+	if (m_windowPtr)
 	{
-		glfwDestroyWindow(m_window_ptr);
-		m_window_ptr = nullptr;
+		glfwDestroyWindow(m_windowPtr);
+		m_windowPtr = nullptr;
 	}
 
 	glfwTerminate();
 }
 
-bool Window::ShouldClose() const
+bool Window::shouldClose() const
 {
-	return glfwWindowShouldClose(m_window_ptr);
+	return glfwWindowShouldClose(m_windowPtr);
 }
 
-bool Window::IsKeyPressed(int key) const
+bool Window::isKeyPressed(int key) const
 {
-	return glfwGetKey(m_window_ptr, key) == GLFW_PRESS;
+	return glfwGetKey(m_windowPtr, key) == GLFW_PRESS;
 }
