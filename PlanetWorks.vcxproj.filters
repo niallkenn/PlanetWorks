@@ -1684,11 +1684,11 @@
     <None Include="resources\models\monkey\monkey.mtl" />
     <None Include="resources\models\monkey\monkey.obj" />
     <None Include="src\shaders\fragmentShader.glsl" />
-    <None Include="src\shaders\lightFragmentShader.glsl" />
     <None Include="src\shaders\vertexShader.glsl" />
     <None Include="resources\textures\planets\planet.mtl" />
-    <None Include="resources\models\planets\earth\planet.mtl" />
     <None Include="resources\models\planets\earth\planet.obj" />
+    <None Include="resources\materials\planets\earth\planet.mtl" />
+    <None Include="resources\materials\planets\sun\sun.mtl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="resources\textures\monkey.png">
@@ -1715,10 +1715,13 @@
     <Image Include="resources\models\monkey\monkey_specular.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="resources\models\planets\earth\earth_diffuse_texture.png">
+    <Image Include="resources\materials\planets\earth\earth_diffuse_texture.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="resources\models\planets\earth\earth_specular_texture.png">
+    <Image Include="resources\materials\planets\earth\earth_specular_texture.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\materials\planets\sun\sun_texture_emission.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

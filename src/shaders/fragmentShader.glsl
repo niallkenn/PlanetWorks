@@ -3,6 +3,8 @@
 struct Material {
 	sampler2D texture_diffuse;
 	sampler2D texture_specular;
+	sampler2D texture_emission;
+	float emission_strength;
 	float shininess;
 };
 
@@ -48,12 +50,15 @@ void main()
 	vec3 norm = normalize(Normal);
 	vec3 viewDir = normalize(viewPos - FragPos);
 
-	vec3 result = CalculateDirLight(dirLight, norm, viewDir);
+	vec3 lighting = CalculateDirLight(dirLight, norm, viewDir);
 
 	for (int i = 0; i < numPointLights; i++)
-		result += CalculatePointLight(pointLights[i], norm, FragPos, viewDir);
+		lighting += CalculatePointLight(pointLights[i], norm, FragPos, viewDir);
 
-	FragColour = vec4(result, 1.0);
+	vec3 emission = texture(material.texture_emission, texCoords).rgb * material.emission_strength;
+
+	FragColour = vec4(1.0, 0.3, 0.0, 1.0);
+	FragColour = vec4(lighting + emission, 1.0);
 }
 
 vec3 CalculateDirLight(DirLight light, vec3 normal, vec3 viewDir)
@@ -68,7 +73,7 @@ vec3 CalculateDirLight(DirLight light, vec3 normal, vec3 viewDir)
 	vec3 ambient = light.ambient * vec3(texture(material.texture_diffuse, texCoords));
 	vec3 diffuse = light.diffuse * diff * vec3(texture(material.texture_diffuse, texCoords));
 	vec3 specular = light.specular * spec * vec3(texture(material.texture_specular, texCoords));
-
+	
 	return (ambient + diffuse + specular);
 }
 

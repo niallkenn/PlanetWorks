@@ -15,23 +15,15 @@ void Model::loadModel(const std::string& path)
 	Assimp::Importer import;
 	const aiScene* scene = import.ReadFile(path, aiProcess_Triangulate | aiProcess_GenSmoothNormals);
 
-	std::cout << "Model path: " << path << std::endl;
-
 	if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode)
 	{
 		std::cerr << "ERROR::ASSIMP::" << import.GetErrorString() << std::endl;
 		return;
 	}
 
-	std::cout << "Assimp loaded model successfully!" << std::endl;
-	std::cout << "Meshes: " << scene->mNumMeshes << std::endl;
-	std::cout << "Materials: " << scene->mNumMaterials << std::endl;
-
 	m_directory = path.substr(0, path.find_last_of('/'));
 
 	processNode(scene->mRootNode, scene);
-
-	std::cout << "Processed meshes: " << m_meshes.size() << std::endl;
 }
 
 void Model::processNode(aiNode* node, const aiScene* scene)
@@ -111,10 +103,9 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 		textures.push_back(loadMaterialTexture(material, aiTextureType_DIFFUSE, "texture_diffuse"));
 
 		textures.push_back(loadMaterialTexture(material, aiTextureType_SPECULAR, "texture_specular"));
-	}
 
-	std::cout << "Vertices: " << vertices.size() << std::endl;
-	std::cout << "Indices: " << indices.size() << std::endl;
+		textures.push_back(loadMaterialTexture(material, aiTextureType_EMISSIVE, "texture_emission"));
+	}
 
 	return Mesh(std::move(vertices), std::move(indices), std::move(textures));
 }

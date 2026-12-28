@@ -65,6 +65,8 @@ void Mesh::draw(const Shader& shader)
 			(void)0; // lazy
 		else if (name == "texture_specular")
 			(void)0; // lazy
+		else if (name == "texture_emission")
+			(void)0; // hahaha fuck
 		else std::cerr << "ERROR::MESH::DRAW::INVALID_TEXTURE_TYPE" << std::endl;
 
 		shader.setInt(("material." + name).c_str(), i);
