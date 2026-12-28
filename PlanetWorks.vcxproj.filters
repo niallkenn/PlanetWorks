@@ -1686,6 +1686,9 @@
     <None Include="src\shaders\fragmentShader.glsl" />
     <None Include="src\shaders\lightFragmentShader.glsl" />
     <None Include="src\shaders\vertexShader.glsl" />
+    <None Include="resources\textures\planets\planet.mtl" />
+    <None Include="resources\models\planets\earth\planet.mtl" />
+    <None Include="resources\models\planets\earth\planet.obj" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="resources\textures\monkey.png">
@@ -1710,6 +1713,12 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="resources\models\monkey\monkey_specular.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\models\planets\earth\earth_diffuse_texture.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\models\planets\earth\earth_specular_texture.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

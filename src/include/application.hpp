@@ -24,7 +24,7 @@ public:
 	~Application() = default;
 
 	void run();
-	void processInput();
+	void processInput(const glm::vec3& planetCenter);
 };
 
 #endif // APP_HPP

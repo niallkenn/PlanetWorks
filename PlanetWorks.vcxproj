@@ -738,6 +738,8 @@
     <None Include="dependencies\GLM\glm\gtx\vector_query.inl" />
     <None Include="dependencies\GLM\glm\gtx\wrap.inl" />
     <None Include="resources\models\monkey\monkey.mtl" />
+    <None Include="resources\models\planets\earth\planet.mtl" />
+    <None Include="resources\textures\planets\planet.mtl" />
     <None Include="src\shaders\fragmentShader.glsl" />
     <None Include="src\shaders\lightFragmentShader.glsl" />
     <None Include="src\shaders\vertexShader.glsl" />
@@ -745,6 +747,8 @@
   <ItemGroup>
     <Image Include="resources\models\monkey\monkey_diffuse.png" />
     <Image Include="resources\models\monkey\monkey_specular.png" />
+    <Image Include="resources\models\planets\earth\earth_diffuse_texture.png" />
+    <Image Include="resources\models\planets\earth\earth_specular_texture.png" />
     <Image Include="resources\textures\container2.png" />
     <Image Include="resources\textures\container2_specular.png" />
     <Image Include="resources\textures\monkey.png" />
@@ -754,6 +758,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\models\monkey\monkey.obj">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="resources\models\planets\earth\planet.obj">
       <FileType>Document</FileType>
     </None>
   </ItemGroup>
