@@ -2,6 +2,12 @@
 #include <iostream>
 #include <utility>
 
+static bool texTypePresent(aiMaterial* mat, aiTextureType type)
+{
+	aiString str;
+	return mat->GetTexture(type, 0, &str) == AI_SUCCESS;;
+}
+
 void Model::draw(Shader& shader)
 {
 	for (int i = 0; i < m_meshes.size(); i++)
@@ -96,28 +102,40 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 		}
 	}
 
+	float shininess;
+
 	if (mesh->mMaterialIndex < scene->mNumMaterials)
 	{
 		aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
 
-		textures.push_back(loadMaterialTexture(material, aiTextureType_DIFFUSE, "texture_diffuse"));
+		if (texTypePresent(material, aiTextureType_DIFFUSE))
+		{
+			textures.push_back(loadMaterialTexture(material, aiTextureType_DIFFUSE, "texture_diffuse"));
+		}
 
-		textures.push_back(loadMaterialTexture(material, aiTextureType_SPECULAR, "texture_specular"));
+		if (texTypePresent(material, aiTextureType_SPECULAR))
+		{
+			textures.push_back(loadMaterialTexture(material, aiTextureType_SPECULAR, "texture_specular"));
+		}
 
-		textures.push_back(loadMaterialTexture(material, aiTextureType_EMISSIVE, "texture_emission"));
+		if (texTypePresent(material, aiTextureType_EMISSIVE))
+		{
+			textures.push_back(loadMaterialTexture(material, aiTextureType_EMISSIVE, "texture_emission"));
+		}
+
+		material->Get(AI_MATKEY_SHININESS, shininess);
 	}
 
-	return Mesh(std::move(vertices), std::move(indices), std::move(textures));
+	float emissionStrength = 1.0f;
+
+	return Mesh(std::move(vertices), std::move(indices), std::move(textures), shininess, emissionStrength);
 }
 
 Texture Model::loadMaterialTexture(aiMaterial* mat, aiTextureType type, std::string typeName)
 {
 	aiString str;
-	
-	if (mat->GetTexture(type, 0, &str) != AI_SUCCESS)
-	{
-		return Texture("resources/textures/" + typeName + "_base.png", typeName);
-	}
+
+	mat->GetTexture(type, 0, &str);
 
 	return Texture(
 		m_directory + "/" + std::string(str.C_Str()),

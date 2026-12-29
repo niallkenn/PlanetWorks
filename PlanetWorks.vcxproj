@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -177,6 +177,7 @@
     <ClCompile Include="src\camera.cpp" />
     <ClCompile Include="src\indexBuffer.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\material.cpp" />
     <ClCompile Include="src\mesh.cpp" />
     <ClCompile Include="src\model.cpp" />
     <ClCompile Include="src\shader.cpp" />
@@ -566,6 +567,7 @@
     <ClInclude Include="src\include\application.hpp" />
     <ClInclude Include="src\include\camera.hpp" />
     <ClInclude Include="src\include\indexBuffer.hpp" />
+    <ClInclude Include="src\include\material.hpp" />
     <ClInclude Include="src\include\mesh.hpp" />
     <ClInclude Include="src\include\model.hpp" />
     <ClInclude Include="src\include\shader.hpp" />
@@ -754,8 +756,6 @@
     <Image Include="resources\textures\container2_specular.png" />
     <Image Include="resources\textures\monkey.png" />
     <Image Include="resources\textures\monkeyFilled.png" />
-    <Image Include="resources\textures\texture_diffuse_base.png" />
-    <Image Include="resources\textures\texture_specular_base.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\models\monkey\monkey.obj">

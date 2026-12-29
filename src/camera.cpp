@@ -159,7 +159,7 @@ void Camera::processMouseScroll(float yoffset, bool constrainFov)
 	fov -= yoffset;
 
 	float minFov = 10.0f;
-	float maxFov = 45.0f;
+	float maxFov = 60.0f;
 
 	if (constrainFov)
 	{

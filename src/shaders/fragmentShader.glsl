@@ -4,6 +4,9 @@ struct Material {
 	sampler2D texture_diffuse;
 	sampler2D texture_specular;
 	sampler2D texture_emission;
+
+	int texture_flags;
+
 	float emission_strength;
 	float shininess;
 };
@@ -44,6 +47,9 @@ in vec2 texCoords;
 
 vec3 CalculateDirLight(DirLight light, vec3 normal, vec3 viewDir);
 vec3 CalculatePointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir);
+bool hasDiffuse();
+bool hasSpecular();
+bool hasEmission();
 
 void main()
 {
@@ -55,9 +61,12 @@ void main()
 	for (int i = 0; i < numPointLights; i++)
 		lighting += CalculatePointLight(pointLights[i], norm, FragPos, viewDir);
 
-	vec3 emission = texture(material.texture_emission, texCoords).rgb * material.emission_strength;
+	vec3 emission = vec3(0.0);
+	if (hasEmission())
+	{
+		emission = texture(material.texture_emission, texCoords).rgb * material.emission_strength;
+	}
 
-	FragColour = vec4(1.0, 0.3, 0.0, 1.0);
 	FragColour = vec4(lighting + emission, 1.0);
 }
 
@@ -65,15 +74,27 @@ vec3 CalculateDirLight(DirLight light, vec3 normal, vec3 viewDir)
 {
 	vec3 lightDir = normalize(-light.direction);
 
-	float diff = max(dot(normal, lightDir), 0.0);
+	float diff = 0.0;
+	float spec = 0.0;
+	vec3 reflectDir = vec3(0.0);
+	vec3 diffuse = vec3(0.0);
+	vec3 specular = vec3(0.0);
 
-	vec3 reflectDir = reflect(-lightDir, normal);
-	float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
+	if (hasDiffuse())
+	{
+		diff = max(dot(normal, lightDir), 0.0);
+		diffuse = light.diffuse * diff * vec3(texture(material.texture_diffuse, texCoords));
+	}
+
+	if (hasSpecular())
+	{
+		reflectDir = reflect(-lightDir, normal);
+		spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
+
+		specular = light.specular * spec * vec3(texture(material.texture_specular, texCoords));
+	}
 
 	vec3 ambient = light.ambient * vec3(texture(material.texture_diffuse, texCoords));
-	vec3 diffuse = light.diffuse * diff * vec3(texture(material.texture_diffuse, texCoords));
-	vec3 specular = light.specular * spec * vec3(texture(material.texture_specular, texCoords));
-	
 	return (ambient + diffuse + specular);
 }
 
@@ -81,22 +102,49 @@ vec3 CalculatePointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewD
 {
 	vec3 lightDir = normalize(light.position - fragPos);
 
-	float diff = max(dot(normal, lightDir), 0.0);
+	float diff = 0.0;
+	float spec = 0.0;
+	vec3 reflectDir = vec3(0.0);
+	vec3 diffuse = vec3(0.0);
+	vec3 specular = vec3(0.0);
 
-	vec3 reflectDir = reflect(-lightDir, normal);
-	float spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
+	if (hasDiffuse())
+	{
+		diff = max(dot(normal, lightDir), 0.0);
+		diffuse = light.diffuse * diff * vec3(texture(material.texture_diffuse, texCoords));
+	}
+
+	if (hasSpecular())
+	{
+		reflectDir = reflect(-lightDir, normal);
+		spec = pow(max(dot(viewDir, reflectDir), 0.0), material.shininess);
+		specular = light.specular * spec * vec3(texture(material.texture_specular, texCoords));
+	}
 
 	float distance = length(light.position - fragPos);
 	float attenuation = 1.0 / (light.constant + light.linear * distance +
 							light.quadratic * (distance * distance));
 
 	vec3 ambient = light.ambient * vec3(texture(material.texture_diffuse, texCoords));
-	vec3 diffuse = light.diffuse * diff * vec3(texture(material.texture_diffuse, texCoords));
-	vec3 specular = light.specular * spec * vec3(texture(material.texture_specular, texCoords));
 
 	ambient *= attenuation;
 	diffuse *= attenuation;
 	specular *= attenuation;
 	
 	return (ambient + diffuse + specular);
+}
+
+bool hasDiffuse()
+{
+	return (material.texture_flags & (1 << 0)) != 0;
+}
+
+bool hasSpecular()
+{
+	return (material.texture_flags & (1 << 1)) != 0;
+}
+
+bool hasEmission()
+{
+	return (material.texture_flags & (1 << 2)) != 0;
 }

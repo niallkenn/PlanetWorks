@@ -8,6 +8,7 @@
 #include "vertexBuffer.hpp"
 #include "indexBuffer.hpp"
 #include "shader.hpp"
+#include "material.hpp"
 
 class Mesh {
 private:
@@ -16,7 +17,7 @@ private:
 	IndexBuffer m_IBO;
 
 public:
-	Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
+	Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures, float shininess, float emissionStrength);
 
 	~Mesh() = default;
 
@@ -26,11 +27,11 @@ public:
 	Mesh(Mesh&& other) noexcept;
 	Mesh& operator=(Mesh&& other) noexcept;
 
-	void draw(const Shader& shader);
+	void draw(Shader& shader);
 
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
-	std::vector<Texture> textures;
+	Material material;
 };
 
 #endif // MESH_HPP

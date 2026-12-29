@@ -81,8 +81,6 @@ void Application::run()
 		shader.setMat3("normalMatrix", normalMatrix);
 
 		shader.setVec3("viewPos", m_camera.position);
-		
-		shader.setFloat("material.shininess", 0.4f * 128.0f);
 
 		shader.setVec3("dirLight.direction", glm::normalize(glm::vec3(0.0f) - glm::vec3(800.0f, 0.0f, 0.0f)));
 		shader.setVec3("dirLight.ambient", glm::vec3(0.2f));
@@ -99,7 +97,6 @@ void Application::run()
 
 		shader.setMat4("model", model);
 		shader.setMat3("normalMatrix", normalMatrix);
-		shader.setFloat("material.emission_strength", 1.0f);
 
 		sun.draw(shader);
 
