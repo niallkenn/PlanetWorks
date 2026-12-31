@@ -10,6 +10,7 @@
 #include "indexBuffer.hpp"
 #include "texture.hpp"
 #include "model.hpp"
+#include "planetaryBody.hpp"
 
 constexpr float WINDOW_WIDTH = 1280.0f;
 constexpr float WINDOW_HEIGHT = 720.0f;
@@ -25,8 +26,11 @@ void Application::run()
 	Shader shader("src/shaders/vertexShader.glsl", "src/shaders/fragmentShader.glsl");
 	shader.build();
 
-	Model earth("resources/models/planets/earth/planet.obj");
-	Model sun("resources/models/planets/sun/sun.obj");
+	PlanetaryBody earth(glm::vec3(0.0f), 100.0f, 1.0f, Model("resources/models/planets/earth/planet.obj"));
+	PlanetaryBody sun(glm::vec3(800.0f, 0.0f, 0.0f), 30.0f, 1.0f, Model("resources/models/planets/sun/sun.obj"));
+
+	earth.model.bind(shader);
+	sun.model.bind(shader);
 
 	glm::vec3 planetCenter(0.0f, 0.0f, 0.0f);
 
@@ -66,20 +70,11 @@ void Application::run()
 		glClearColor(0.2f, 0.2f, 0.2f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-		glm::mat4 model = glm::mat4(1.0f);
-		model = glm::scale(model, glm::vec3((100.0f) * 2));
-
 		glm::mat4 view = m_camera.getViewMatrix();
-
 		glm::mat4 projection = glm::perspective(glm::radians(m_camera.fov), WINDOW_WIDTH / WINDOW_HEIGHT, 0.1f, 2000.0f);
 
-		glm::mat3 normalMatrix = glm::transpose(glm::inverse(glm::mat3(model)));
-
-		shader.setMat4("model", model);
 		shader.setMat4("view", view);
 		shader.setMat4("projection", projection);
-		shader.setMat3("normalMatrix", normalMatrix);
-
 		shader.setVec3("viewPos", m_camera.position);
 
 		shader.setVec3("dirLight.direction", glm::normalize(glm::vec3(0.0f) - glm::vec3(800.0f, 0.0f, 0.0f)));
@@ -87,16 +82,16 @@ void Application::run()
 		shader.setVec3("dirLight.diffuse", glm::vec3(0.7f));
 		shader.setVec3("dirLight.specular", glm::vec3(0.4f));
 
+		earth.model.setScale(glm::vec3(100.0f * 2));
+		earth.model.updateMatrices();
+		earth.model.bind(shader);
+
 		earth.draw(shader);
 
-		model = glm::mat4(1.0f);
-		model = glm::translate(model, glm::vec3(800.0f, 0.0f, 0.0f));
-		model = glm::scale(model, glm::vec3(60.0f));
-
-		normalMatrix = glm::transpose(glm::inverse(glm::mat3(model)));
-
-		shader.setMat4("model", model);
-		shader.setMat3("normalMatrix", normalMatrix);
+		sun.model.setScale(glm::vec3(30.0f * 2));
+		sun.model.setTranslation(glm::vec3(800.0f, 0.0f, 0.0f));
+		sun.model.updateMatrices();
+		sun.model.bind(shader);
 
 		sun.draw(shader);
 

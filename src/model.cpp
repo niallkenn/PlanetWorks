@@ -1,11 +1,21 @@
 #include "model.hpp"
 #include <iostream>
 #include <utility>
+#include "glm/gtc/matrix_transform.hpp"
 
 static bool texTypePresent(aiMaterial* mat, aiTextureType type)
 {
 	aiString str;
 	return mat->GetTexture(type, 0, &str) == AI_SUCCESS;;
+}
+
+Model::Model(const std::string& path)
+	: m_meshes(), m_directory(), m_modelMatrix(glm::mat4(1.0f)), m_normalMatrix(glm::mat3(1.0f)), m_translation(glm::vec3(0.0f)), 
+	m_rotation(glm::vec3(0.0f)), m_scale(glm::vec3(1.0f))
+{
+	clearAll();
+	updateMatrices();
+	loadModel(path);
 }
 
 void Model::draw(Shader& shader)
@@ -102,7 +112,7 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 		}
 	}
 
-	float shininess;
+	float shininess = 1.0f;
 
 	if (mesh->mMaterialIndex < scene->mNumMaterials)
 	{
@@ -141,4 +151,62 @@ Texture Model::loadMaterialTexture(aiMaterial* mat, aiTextureType type, std::str
 		m_directory + "/" + std::string(str.C_Str()),
 		typeName
 	);
+}
+
+void Model::setTranslation(const glm::vec3& translation)
+{
+	m_translation = translation;
+}
+
+void Model::setRotation(const glm::vec3& rotation)
+{
+	m_rotation = rotation;
+}
+
+void Model::setScale(const glm::vec3& scale)
+{
+	m_scale = scale;
+}
+
+void Model::clearTranslation()
+{
+	m_translation = glm::vec3(0.0f);
+}
+
+void Model::clearRotation()
+{
+	m_rotation = glm::vec3(0.0f);
+}
+
+void Model::clearScale()
+{
+	m_scale = glm::vec3(1.0f);
+}
+
+void Model::clearAll()
+{
+	clearTranslation();
+	clearRotation();
+	clearScale();
+	m_modelMatrix = glm::mat4(1.0f);
+	m_normalMatrix = glm::mat4(1.0f);
+}
+
+void Model::updateMatrices()
+{
+	m_modelMatrix = glm::mat4(1.0f);
+
+	m_modelMatrix = glm::translate(m_modelMatrix, m_translation);
+	m_modelMatrix = glm::rotate(m_modelMatrix, m_rotation.x, { 1, 0, 0 });
+	m_modelMatrix = glm::rotate(m_modelMatrix, m_rotation.y, { 0, 1, 0 });
+	m_modelMatrix = glm::rotate(m_modelMatrix, m_rotation.z, { 0, 0, 1 });
+	m_modelMatrix = glm::scale(m_modelMatrix, m_scale);
+
+	m_normalMatrix = glm::transpose(glm::inverse(glm::mat3(m_modelMatrix)));
+}
+
+void Model::bind(Shader& shader)
+{
+	shader.setMat4("model", m_modelMatrix);
+	shader.setMat3("normalMatrix", m_normalMatrix);
 }

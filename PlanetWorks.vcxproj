@@ -180,6 +180,7 @@
     <ClCompile Include="src\material.cpp" />
     <ClCompile Include="src\mesh.cpp" />
     <ClCompile Include="src\model.cpp" />
+    <ClCompile Include="src\planetaryBody.cpp" />
     <ClCompile Include="src\shader.cpp" />
     <ClCompile Include="src\vertexArray.cpp" />
     <ClCompile Include="src\texture.cpp" />
@@ -570,8 +571,10 @@
     <ClInclude Include="src\include\material.hpp" />
     <ClInclude Include="src\include\mesh.hpp" />
     <ClInclude Include="src\include\model.hpp" />
+    <ClInclude Include="src\include\planetaryBody.hpp" />
     <ClInclude Include="src\include\shader.hpp" />
     <ClInclude Include="src\include\texture.hpp" />
+    <ClInclude Include="src\include\tile.hpp" />
     <ClInclude Include="src\include\vertex.hpp" />
     <ClInclude Include="src\include\vertexArray.hpp" />
     <ClInclude Include="src\include\vertexBuffer.hpp" />

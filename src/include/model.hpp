@@ -15,18 +15,42 @@ private:
 	std::vector<Mesh> m_meshes;
 	std::string m_directory;
 
+	glm::mat4 m_modelMatrix;
+	glm::mat3 m_normalMatrix;
+
+	glm::vec3 m_translation;
+	glm::vec3 m_rotation;
+	glm::vec3 m_scale;
+
 	void loadModel(const std::string& path);
 	void processNode(aiNode* node, const aiScene* scene);
 	Mesh processMesh(aiMesh* mesh, const aiScene* scene);
 	Texture loadMaterialTexture(aiMaterial* mat, aiTextureType type, std::string typeName);
 
 public:
-	Model(const std::string& path)
-	{
-		loadModel(path);
-	}
+	Model(const std::string& path);
+
+	~Model() = default;
+
+	Model(const Model&) = delete;
+	Model& operator=(const Model&) = delete;
+
+	Model(Model&&) = default;
+	Model& operator=(Model&&) = default;
 
 	void draw(Shader& shader);
+
+	void setTranslation(const glm::vec3& translation);
+	void setRotation(const glm::vec3& rotation);
+	void setScale(const glm::vec3& scale);
+
+	void clearTranslation();
+	void clearRotation();
+	void clearScale();
+	void clearAll();
+
+	void updateMatrices();
+	void bind(Shader& shader);
 };
 
 #endif
