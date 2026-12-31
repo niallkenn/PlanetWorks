@@ -59,7 +59,7 @@ Camera::Camera(
 	float yawIn,
 	float pitchIn
 )
-	: m_orientation(glm::quat(1.0f, 0.0f, 0.0f, 0.0f)), position(positionIn), front(glm::vec3(0.0f, 0.0f, -1.0f)), up(upIn), right(0), worldUp(upIn), yaw(yawIn), pitch(pitchIn),
+	: m_orientation(glm::quat(1.0f, 0.0f, 0.0f, 0.0f)), m_projectionMatrix(glm::mat4(1.0f)), position(positionIn), front(glm::vec3(0.0f, 0.0f, -1.0f)), up(upIn), right(0), worldUp(upIn), yaw(yawIn), pitch(pitchIn),
 	movementSpeed(2.5f), cameraSensitivity(0.085f), fov(45.0f)
 {
 	setDirection(yawIn, pitchIn);
@@ -276,4 +276,16 @@ void Camera::moveDownToSphere(float dt, const glm::vec3 & planetCenter)
 	glm::vec3 moveUp = glm::normalize(position - planetCenter);
 
 	position -= moveUp * movementSpeed * dt;
+}
+
+void Camera::setProjectionMatrix(float aspectRatio, float nearPlane, float farPlane)
+{
+	m_projectionMatrix = glm::perspective(glm::radians(fov), aspectRatio, nearPlane, farPlane);
+}
+
+void Camera::bind(Shader& shader)
+{
+	shader.setMat4("view", getViewMatrix());
+	shader.setMat4("projection", getProjectionMatrix());
+	shader.setVec3("viewPos", position);
 }

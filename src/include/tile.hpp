@@ -10,7 +10,10 @@ struct Tile
 	glm::vec3 position;
 	glm::vec3 normal;
 
+	glm::vec3 corners[4];
+
 	bool occupied = false;
+	bool selected = false;
 	int buildingID = -1;
 };
 

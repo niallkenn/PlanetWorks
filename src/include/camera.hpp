@@ -7,6 +7,7 @@
 #include <glm/gtc/quaternion.hpp>
 #include <glm/gtx/quaternion.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include "shader.hpp"
 
 class Camera
 {
@@ -20,6 +21,7 @@ private:
 	);
 
 	glm::quat m_orientation;
+	glm::mat4 m_projectionMatrix;
 
 public:
 	glm::vec3 position;
@@ -61,12 +63,21 @@ public:
 		return glm::lookAt(position, position + front, up);
 	}
 
+	inline const glm::mat4 getProjectionMatrix() const
+	{
+		return m_projectionMatrix;
+	}
+
 	void moveForwardOnSphere(float dt, const glm::vec3& planetCenter);
 	void moveBackwardOnSphere(float dt, const glm::vec3& planetCenter);
 	void moveRightOnSphere(float dt, const glm::vec3& planetCenter);
 	void moveLeftOnSphere(float dt, const glm::vec3& planetCenter);
 	void moveUpFromSphere(float dt, const glm::vec3& planetCenter);
 	void moveDownToSphere(float dt, const glm::vec3& planetCenter);
+
+	void setProjectionMatrix(float aspectRatio, float nearPlane, float farPlane);
+
+	void bind(Shader& shader);
 };
 
 #endif // CAM_HPP

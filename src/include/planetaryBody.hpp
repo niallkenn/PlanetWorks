@@ -4,9 +4,12 @@
 #include "tile.hpp"
 #include "model.hpp"
 #include <vector>
+#include <memory>
 
 class PlanetaryBody
 {
+private:
+	std::unique_ptr<Mesh> m_tileMesh;
 public:
 	PlanetaryBody(const glm::vec3& position, float radius, float tileSize, Model model);
 	
@@ -26,6 +29,9 @@ public:
 
 	void generateTiles();
 	void draw(Shader& shader);
+	void drawTiles(Shader& shader);
+
+	void updateSelectedTiles();
 };
 
 #endif // PB_HPP

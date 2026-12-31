@@ -29,6 +29,8 @@ public:
 
 	void draw(Shader& shader);
 
+	void updateBuffers(std::vector<Vertex> vertices, std::vector<unsigned int> indices);
+
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
 	Material material;

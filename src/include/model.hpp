@@ -51,6 +51,11 @@ public:
 
 	void updateMatrices();
 	void bind(Shader& shader);
+
+	inline glm::mat4 getModelMatrix() const
+	{
+		return m_modelMatrix;
+	}
 };
 
 #endif

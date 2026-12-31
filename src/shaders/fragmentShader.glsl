@@ -40,6 +40,7 @@ uniform Material material;
 uniform DirLight dirLight;
 uniform PointLight pointLights[MAX_POINT_LIGHTS];
 uniform int numPointLights = 0;
+uniform bool unlit = false;
 
 in vec3 Normal;
 in vec3 FragPos;
@@ -47,12 +48,18 @@ in vec2 texCoords;
 
 vec3 CalculateDirLight(DirLight light, vec3 normal, vec3 viewDir);
 vec3 CalculatePointLight(PointLight light, vec3 normal, vec3 fragPos, vec3 viewDir);
+vec3 CalculateUnlit();
 bool hasDiffuse();
 bool hasSpecular();
 bool hasEmission();
 
 void main()
 {
+	if (unlit)
+	{
+		FragColour = vec4(CalculateUnlit(), 1.0);
+		return;
+	}
 	vec3 norm = normalize(Normal);
 	vec3 viewDir = normalize(viewPos - FragPos);
 
@@ -147,4 +154,21 @@ bool hasSpecular()
 bool hasEmission()
 {
 	return (material.texture_flags & (1 << 2)) != 0;
+}
+
+vec3 CalculateUnlit()
+{
+	vec3 returnColour = vec3(0.0);
+
+	if (hasDiffuse())
+	{
+		returnColour += texture(material.texture_diffuse, texCoords).rgb;
+	}
+
+	if (hasEmission())
+	{
+		returnColour += texture(material.texture_emission, texCoords).rgb * material.emission_strength;
+	}
+
+	return returnColour;
 }

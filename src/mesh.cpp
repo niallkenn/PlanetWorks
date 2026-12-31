@@ -63,3 +63,15 @@ void Mesh::draw(Shader& shader)
 	glDrawElements(GL_TRIANGLES, (unsigned int)(indices.size()), GL_UNSIGNED_INT, 0);
 	m_VAO.unbind();
 }
+
+void Mesh::updateBuffers(std::vector<Vertex> vertices, std::vector<unsigned int> indices)
+{
+	this->vertices = std::move(vertices);
+	this->indices = std::move(indices);
+
+	VertexBuffer newVBO(vertices.data(), static_cast<unsigned int>(vertices.size() * sizeof(Vertex)));
+	IndexBuffer newIBO(indices.data(), static_cast<unsigned int>(indices.size()));
+
+	m_VBO = std::move(newVBO);
+	m_IBO = std::move(newIBO);
+}
