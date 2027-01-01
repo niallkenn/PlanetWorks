@@ -181,6 +181,7 @@
     <ClCompile Include="src\mesh.cpp" />
     <ClCompile Include="src\model.cpp" />
     <ClCompile Include="src\planetaryBody.cpp" />
+    <ClCompile Include="src\rayCasting.cpp" />
     <ClCompile Include="src\shader.cpp" />
     <ClCompile Include="src\vertexArray.cpp" />
     <ClCompile Include="src\texture.cpp" />
@@ -572,6 +573,7 @@
     <ClInclude Include="src\include\mesh.hpp" />
     <ClInclude Include="src\include\model.hpp" />
     <ClInclude Include="src\include\planetaryBody.hpp" />
+    <ClInclude Include="src\include\rayCasting.hpp" />
     <ClInclude Include="src\include\shader.hpp" />
     <ClInclude Include="src\include\texture.hpp" />
     <ClInclude Include="src\include\tile.hpp" />
@@ -759,6 +761,8 @@
     <Image Include="resources\textures\container2_specular.png" />
     <Image Include="resources\textures\monkey.png" />
     <Image Include="resources\textures\monkeyFilled.png" />
+    <Image Include="resources\textures\tileBorder.png" />
+    <Image Include="resources\textures\tileFilled.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\models\monkey\monkey.obj">

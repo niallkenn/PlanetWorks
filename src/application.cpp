@@ -39,9 +39,13 @@ void Application::run()
 
 	m_camera.setUpDirection(m_camera.position - earth.position);
 
+	bool gPressed = false;
+
 	while (m_running && !m_window.shouldClose())
 	{
 		calculateDeltaTime();
+
+		processInput(earth.position);
 
 		if (m_window.mouseMoved)
 		{
@@ -63,7 +67,24 @@ void Application::run()
 			m_window.scrollOffset = 0.0f;
 		}
 
-		processInput(earth.position);
+		if (m_window.leftMouseDown && !m_window.leftMousePressed)
+		{
+			glm::vec3 rayOrigin = m_camera.position;
+			glm::vec3 rayDirection = glm::normalize(m_camera.front);
+
+			int hitTile = earth.getSelectedTile(rayOrigin, rayDirection);
+
+			earth.selectTile(hitTile);
+		}
+		m_window.leftMousePressed = m_window.leftMouseDown;
+
+		bool gDown = m_window.isKeyPressed(GLFW_KEY_G);
+		if (gDown && !gPressed)
+		{
+			earth.gridOn = !earth.gridOn;
+		}
+		gPressed = gDown;
+
 
 		shader.use();
 
@@ -74,16 +95,20 @@ void Application::run()
 
 		m_camera.bind(shader);
 
-		shader.setVec3("dirLight.direction", glm::normalize(glm::vec3(0.0f) - sun.position));
+		shader.setVec3("dirLight.direction", glm::normalize(earth.position - sun.position));
 		shader.setVec3("dirLight.ambient", glm::vec3(0.2f));
 		shader.setVec3("dirLight.diffuse", glm::vec3(0.7f));
 		shader.setVec3("dirLight.specular", glm::vec3(0.4f));
 
 		earth.draw(shader);
+
 		earth.drawTiles(shader);
+		if (earth.gridOn) earth.drawTileGrid(shader);
 
 		sun.model.setTranslation(glm::vec3(800.0f, 0.0f, 0.0f));
 		sun.draw(shader);
+
+		std::cout << 1.0f / m_deltaTime << std::endl;
 
 		m_window.update();
 	}
@@ -125,7 +150,6 @@ void Application::processInput(const glm::vec3& planetCenter)
 	{
 		m_running = false;
 	}
-
 }
 
 void Application::calculateDeltaTime()

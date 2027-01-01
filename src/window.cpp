@@ -9,7 +9,7 @@ void window_framebuffer_size_callback(GLFWwindow* window, int width, int height)
 	glViewport(0, 0, width, height);
 }
 
-void window_mouse_callback(GLFWwindow* window, double xpos, double ypos)
+void window_mouse_pos_callback(GLFWwindow* window, double xpos, double ypos)
 {
 	Window* instance = (Window*)(glfwGetWindowUserPointer(window));
 
@@ -44,9 +44,29 @@ void window_scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 	}
 }
 
+void window_mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
+{
+	Window* instance = (Window*)(glfwGetWindowUserPointer(window));
+
+	if (instance)
+	{
+		if (button == GLFW_MOUSE_BUTTON_LEFT)
+		{
+			if (action == GLFW_PRESS)
+			{
+				instance->leftMouseDown = true;
+			}
+			else if (action == GLFW_RELEASE)
+			{
+				instance->leftMouseDown = false;
+			}
+		}
+	}
+}
+
 Window::Window(int width, int height, const char* title)
 	: m_windowPtr(nullptr), m_firstMove(true), mousePosition(glm::vec2(0.0f)), lastMousePosition(glm::vec2(0.0f)), mouseMoved(false),
-	firstMouseMove(true), scrollOffset(0.0f)
+	firstMouseMove(true), scrollOffset(0.0f), leftMouseDown(false), leftMousePressed(false)
 {
 	this->create(width, height, title);
 }
@@ -59,7 +79,8 @@ Window::~Window()
 Window::Window(Window&& other) noexcept
 	: m_windowPtr(other.m_windowPtr), m_firstMove(std::move(other.m_firstMove)), mousePosition(std::move(other.mousePosition)),
 	lastMousePosition(std::move(other.lastMousePosition)), mouseMoved(std::move(other.mouseMoved)),
-	firstMouseMove(std::move(other.firstMouseMove)), scrollOffset(std::move(other.scrollOffset))
+	firstMouseMove(std::move(other.firstMouseMove)), scrollOffset(std::move(other.scrollOffset)), leftMouseDown(std::move(other.leftMouseDown)),
+	leftMousePressed(std::move(other.leftMousePressed))
 {
 
 }
@@ -75,6 +96,8 @@ Window& Window::operator=(Window&& other) noexcept
 		mouseMoved = other.mouseMoved;
 		firstMouseMove = other.firstMouseMove;
 		scrollOffset = other.scrollOffset;
+		leftMouseDown = other.leftMouseDown;
+		leftMousePressed = other.leftMousePressed;
 
 		other.m_windowPtr = nullptr;
 	}
@@ -115,8 +138,9 @@ bool Window::create(int width, int height, const char* title)
 	// Tell glfw what function is called when window is resized
 	glfwSetFramebufferSizeCallback(m_windowPtr, window_framebuffer_size_callback);
 	glfwSetWindowUserPointer(m_windowPtr, this);
-	glfwSetCursorPosCallback(m_windowPtr, window_mouse_callback);
+	glfwSetCursorPosCallback(m_windowPtr, window_mouse_pos_callback);
 	glfwSetScrollCallback(m_windowPtr, window_scroll_callback);
+	glfwSetMouseButtonCallback(m_windowPtr, window_mouse_button_callback);
 
 	glfwSetInputMode(m_windowPtr, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 

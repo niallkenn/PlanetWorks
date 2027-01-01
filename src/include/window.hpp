@@ -29,6 +29,8 @@ public:
 	bool mouseMoved;
 	bool firstMouseMove;
 	float scrollOffset;
+	bool leftMouseDown;
+	bool leftMousePressed;
 
 	void update();
 	bool shouldClose() const;

@@ -55,12 +55,12 @@ Mesh& Mesh::operator=(Mesh&& other) noexcept
 }
 
 
-void Mesh::draw(Shader& shader)
+void Mesh::draw(Shader& shader, GLenum mode)
 {
 	material.bind(shader);
 
 	m_VAO.bind();
-	glDrawElements(GL_TRIANGLES, (unsigned int)(indices.size()), GL_UNSIGNED_INT, 0);
+	glDrawElements(mode, (unsigned int)(indices.size()), GL_UNSIGNED_INT, 0);
 	m_VAO.unbind();
 }
 
@@ -69,9 +69,22 @@ void Mesh::updateBuffers(std::vector<Vertex> vertices, std::vector<unsigned int>
 	this->vertices = std::move(vertices);
 	this->indices = std::move(indices);
 
-	VertexBuffer newVBO(vertices.data(), static_cast<unsigned int>(vertices.size() * sizeof(Vertex)));
-	IndexBuffer newIBO(indices.data(), static_cast<unsigned int>(indices.size()));
+	VertexBuffer newVBO(this->vertices.data(), static_cast<unsigned int>(this->vertices.size() * sizeof(Vertex)));
+	IndexBuffer newIBO(this->indices.data(), static_cast<unsigned int>(this->indices.size()));
 
 	m_VBO = std::move(newVBO);
 	m_IBO = std::move(newIBO);
+
+	m_VAO.bind();
+	m_VBO.bind();
+	m_IBO.bind();
+
+	VertexBufferLayout layout;
+	layout.Push<float>(3);
+	layout.Push<float>(3);
+	layout.Push<float>(2);
+
+	m_VAO.addBuffer(m_VBO, layout);
+
+	m_VAO.unbind();
 }

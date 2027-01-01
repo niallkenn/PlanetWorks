@@ -27,7 +27,7 @@ public:
 	Mesh(Mesh&& other) noexcept;
 	Mesh& operator=(Mesh&& other) noexcept;
 
-	void draw(Shader& shader);
+	void draw(Shader& shader, GLenum mode = GL_TRIANGLES);
 
 	void updateBuffers(std::vector<Vertex> vertices, std::vector<unsigned int> indices);
 

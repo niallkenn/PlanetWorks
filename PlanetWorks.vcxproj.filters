@@ -63,6 +63,9 @@
     <ClCompile Include="src\planetaryBody.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\rayCasting.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dependencies\GLAD\include\glad\glad.h">
@@ -1238,6 +1241,9 @@
     <ClInclude Include="src\include\tile.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\include\rayCasting.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="dependencies\GLFW\lib\glfw3.lib" />
@@ -1731,6 +1737,12 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="resources\materials\planets\sun\sun_texture_emission.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\tileBorder.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="resources\textures\tileFilled.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

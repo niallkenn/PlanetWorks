@@ -72,7 +72,7 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 		vector.y = mesh->mVertices[i].y;
 		vector.z = mesh->mVertices[i].z;
 	
-		vertex.Position = vector;
+		vertex.position = vector;
 
 		if (mesh->HasNormals())
 		{
@@ -80,11 +80,11 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 			vector.y = mesh->mNormals[i].y;
 			vector.z = mesh->mNormals[i].z;
 
-			vertex.Normal = vector;
+			vertex.normal = vector;
 		}
 		else
 		{
-			vertex.Normal = glm::vec3(0.0f);
+			vertex.normal = glm::vec3(0.0f);
 		}
 
 		if (mesh->HasTextureCoords(0))
@@ -94,10 +94,10 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene)
 			vec.x = mesh->mTextureCoords[0][i].x;
 			vec.y = mesh->mTextureCoords[0][i].y;
 
-			vertex.TexCoords = vec;
+			vertex.texCoords = vec;
 		}
 		else {
-			vertex.TexCoords = glm::vec2(0.0f, 0.0f);
+			vertex.texCoords = glm::vec2(0.0f, 0.0f);
 		}
 
 		vertices.push_back(vertex);
