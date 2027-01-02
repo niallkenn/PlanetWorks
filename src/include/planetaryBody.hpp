@@ -41,7 +41,7 @@ public:
 
 	int getSelectedTile(const glm::vec3& rayOrigin, const glm::vec3& rayDirection);
 
-	void selectTile(int tileID);
+	void selectTile(int tileID, bool shift);
 };
 
 #endif // PB_HPP

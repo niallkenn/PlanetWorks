@@ -11,6 +11,7 @@
 #include "texture.hpp"
 #include "model.hpp"
 #include "planetaryBody.hpp"
+#include <building.hpp>
 
 constexpr float WINDOW_WIDTH = 1280.0f;
 constexpr float WINDOW_HEIGHT = 720.0f;
@@ -33,6 +34,8 @@ void Application::run()
 	PlanetaryBody sun(glm::vec3(800.0f, 0.0f, 0.0f), 30.0f, 1.0f, Model("resources/models/planets/sun/sun.obj"));
 	Model crosshair("resources/models/crosshair/crosshair.obj");
 
+	Building cube(Model("resources/models/buildings/cube.obj"), 0);
+
 	earth.model.bind(shader);
 	sun.model.bind(shader);
 
@@ -44,6 +47,9 @@ void Application::run()
 	m_camera.setUpDirection(m_camera.position - earth.position);
 
 	bool gPressed = false;
+	bool bPressed = false;
+	bool buildCube = false;
+	Tile buildTile{};
 
 	while (m_running && !m_window.shouldClose())
 	{
@@ -78,7 +84,8 @@ void Application::run()
 
 			int hitTile = earth.getSelectedTile(rayOrigin, rayDirection);
 
-			earth.selectTile(hitTile);
+			earth.selectTile(hitTile, m_window.isKeyPressed(GLFW_KEY_LEFT_SHIFT));
+			buildTile = earth.tiles[hitTile];
 		}
 		m_window.leftMousePressed = m_window.leftMouseDown;
 
@@ -89,6 +96,21 @@ void Application::run()
 		}
 		gPressed = gDown;
 
+		bool bDown = m_window.isKeyPressed(GLFW_KEY_B);
+		if (bDown && !bPressed)
+		{
+			for (Tile& tile : earth.tiles)
+			{
+				if (tile.selected && !tile.occupied)
+				{
+					cube.occupiedTiles.push_back(tile.id);
+					tile.buildingID = cube.id;
+					tile.occupied = true;
+				}
+			}
+		}
+
+		bPressed = bDown;
 
 		shader.use();
 
@@ -111,6 +133,32 @@ void Application::run()
 
 		sun.model.setTranslation(glm::vec3(800.0f, 0.0f, 0.0f));
 		sun.draw(shader);
+
+		for (int i = 0; i < cube.occupiedTiles.size(); i++)
+		{
+			Tile tile = earth.tiles[cube.occupiedTiles[i]];
+
+			glm::vec3 up = glm::normalize(tile.normal);
+			glm::vec3 right = glm::normalize(tile.corners[1] - tile.corners[0]);
+			right = glm::normalize(right - up * glm::dot(right, up));
+			glm::vec3 forward = glm::normalize(glm::cross(right, up));
+			glm::mat3 rotationMatrix(1.0f);
+			rotationMatrix[0] = right;
+			rotationMatrix[1] = up;
+			rotationMatrix[2] = forward;
+			glm::quat rotation = glm::quat_cast(rotationMatrix);
+			cube.model.setRotation(rotation);
+
+			cube.model.setTranslation(tile.position);
+
+			cube.model.updateMatrices();
+			cube.model.bind(shader);
+
+			shader.use();
+			cube.draw(shader);
+		}
+
+
 
 		glDisable(GL_DEPTH_TEST);
 		glEnable(GL_BLEND);

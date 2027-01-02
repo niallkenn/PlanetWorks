@@ -66,6 +66,9 @@
     <ClCompile Include="src\rayCasting.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\building.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dependencies\GLAD\include\glad\glad.h">
@@ -1244,6 +1247,9 @@
     <ClInclude Include="src\include\rayCasting.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\include\building.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Library Include="dependencies\GLFW\lib\glfw3.lib" />
@@ -1713,6 +1719,7 @@
     <None Include="src\shaders\crosshairVertex.glsl" />
     <None Include="src\shaders\crosshairFragment.glsl" />
     <None Include="resources\models\crosshair\crosshair.obj" />
+    <None Include="resources\models\crosshair\crosshair.mtl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="resources\textures\monkey.png">

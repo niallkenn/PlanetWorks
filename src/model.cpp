@@ -1,6 +1,7 @@
 #include "model.hpp"
 #include <iostream>
 #include <utility>
+#define GLM_ENABLE_EXPERIMENTAL	
 #include "glm/gtc/matrix_transform.hpp"
 #include <glm/gtx/quaternion.hpp>
 

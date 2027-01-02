@@ -289,11 +289,14 @@ int PlanetaryBody::getSelectedTile(const glm::vec3& rayOrigin, const glm::vec3& 
 	return closestTile;
 }
 
-void PlanetaryBody::selectTile(int tileID)
+void PlanetaryBody::selectTile(int tileID, bool shift)
 {
-	for (Tile& tile : tiles)
+	if (!shift)
 	{
-		tile.selected = false;
+		for (Tile& tile : tiles)
+		{
+			tile.selected = false;
+		}
 	}
 
 	if (tileID >= 0 && tileID < static_cast<int>(tiles.size()))
