@@ -36,6 +36,7 @@ public:
 	void setMat4(const std::string& name, glm::mat4 matrix) const;
 	void setVec3(const std::string& name, glm::vec3 vector) const;
 	void setMat3(const std::string& name, glm::mat3 matrix) const;
+	void setVec2(const std::string& name, glm::vec2 vector) const;
 };
 
 #endif // SHADER_HPP

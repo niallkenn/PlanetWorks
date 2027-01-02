@@ -9,6 +9,7 @@
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
 #include "texture.hpp"		
+#include <glm/gtc/quaternion.hpp>
 
 class Model {
 private:
@@ -21,6 +22,8 @@ private:
 	glm::vec3 m_translation;
 	glm::vec3 m_rotation;
 	glm::vec3 m_scale;
+
+	glm::quat m_quaternion;
 
 	void loadModel(const std::string& path);
 	void processNode(aiNode* node, const aiScene* scene);
@@ -42,6 +45,7 @@ public:
 
 	void setTranslation(const glm::vec3& translation);
 	void setRotation(const glm::vec3& rotation);
+	void setRotation(const glm::quat& rotation);
 	void setScale(const glm::vec3& scale);
 
 	void clearTranslation();

@@ -169,3 +169,8 @@ void Shader::setMat3(const std::string& name, glm::mat3 matrix) const
 {
 	glUniformMatrix3fv(getUniformLocation(name), 1, GL_FALSE, glm::value_ptr(matrix));
 }
+
+void Shader::setVec2(const std::string& name, glm::vec2 vector) const
+{
+	glUniform2fv(getUniformLocation(name), 1, glm::value_ptr(vector));
+}

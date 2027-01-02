@@ -26,8 +26,12 @@ void Application::run()
 	Shader shader("src/shaders/vertexShader.glsl", "src/shaders/fragmentShader.glsl");
 	shader.build();
 
+	Shader crosshairShader("src/shaders/crosshairVertex.glsl", "src/shaders/crosshairFragment.glsl");
+	crosshairShader.build();
+
 	PlanetaryBody earth(glm::vec3(0.0f), 100.0f, 2.0f, Model("resources/models/planets/earth/planet.obj"));
 	PlanetaryBody sun(glm::vec3(800.0f, 0.0f, 0.0f), 30.0f, 1.0f, Model("resources/models/planets/sun/sun.obj"));
+	Model crosshair("resources/models/crosshair/crosshair.obj");
 
 	earth.model.bind(shader);
 	sun.model.bind(shader);
@@ -108,7 +112,19 @@ void Application::run()
 		sun.model.setTranslation(glm::vec3(800.0f, 0.0f, 0.0f));
 		sun.draw(shader);
 
-		std::cout << 1.0f / m_deltaTime << std::endl;
+		glDisable(GL_DEPTH_TEST);
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		crosshairShader.use();
+
+		float crosshairWidth = 28.0f;
+
+		crosshairShader.setVec2("scale", glm::vec2(crosshairWidth / WINDOW_WIDTH, crosshairWidth / WINDOW_HEIGHT));
+		crosshair.draw(crosshairShader);
+
+		glDisable(GL_BLEND);
+		glEnable(GL_DEPTH_TEST);
 
 		m_window.update();
 	}

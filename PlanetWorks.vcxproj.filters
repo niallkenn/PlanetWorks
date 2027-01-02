@@ -1710,6 +1710,9 @@
     <None Include="resources\models\planets\earth\planet.obj" />
     <None Include="resources\materials\planets\earth\planet.mtl" />
     <None Include="resources\materials\planets\sun\sun.mtl" />
+    <None Include="src\shaders\crosshairVertex.glsl" />
+    <None Include="src\shaders\crosshairFragment.glsl" />
+    <None Include="resources\models\crosshair\crosshair.obj" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="resources\textures\monkey.png">

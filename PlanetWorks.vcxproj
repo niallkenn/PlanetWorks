@@ -748,6 +748,8 @@
     <None Include="resources\materials\planets\sun\sun.mtl" />
     <None Include="resources\models\monkey\monkey.mtl" />
     <None Include="resources\textures\planets\planet.mtl" />
+    <None Include="src\shaders\crosshairFragment.glsl" />
+    <None Include="src\shaders\crosshairVertex.glsl" />
     <None Include="src\shaders\fragmentShader.glsl" />
     <None Include="src\shaders\vertexShader.glsl" />
   </ItemGroup>
@@ -771,6 +773,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\models\planets\earth\planet.obj">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="resources\models\crosshair\crosshair.obj">
       <FileType>Document</FileType>
     </None>
   </ItemGroup>

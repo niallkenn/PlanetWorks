@@ -19,6 +19,8 @@ private:
 public:
 	Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures, float shininess, float emissionStrength);
 
+	Mesh() = default;
+
 	~Mesh() = default;
 
 	Mesh(const Mesh& other) = delete;

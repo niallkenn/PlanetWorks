@@ -33,3 +33,20 @@ void Material::bind(Shader& shader)
 	shader.setFloat("material.emission_strength", emissionStrength);
 	shader.setFloat("material.shininess", shininess);
 }
+
+void Material::updateTextures(std::vector<Texture> newTextures)
+{
+	textures = std::move(newTextures);
+
+	flags = 0;
+
+	for (const Texture& texture : textures)
+	{
+		if (texture.type == "texture_diffuse")
+			flags |= (uint8_t)TexFlags::DIFFUSE;
+		else if (texture.type == "texture_specular")
+			flags |= (uint8_t)TexFlags::SPECULAR;
+		else if (texture.type == "texture_emission")
+			flags |= (uint8_t)TexFlags::EMISSION;
+	}
+}

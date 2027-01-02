@@ -2,6 +2,7 @@
 #include <iostream>
 #include <utility>
 #include "glm/gtc/matrix_transform.hpp"
+#include <glm/gtx/quaternion.hpp>
 
 static bool texTypePresent(aiMaterial* mat, aiTextureType type)
 {
@@ -11,7 +12,7 @@ static bool texTypePresent(aiMaterial* mat, aiTextureType type)
 
 Model::Model(const std::string& path)
 	: m_meshes(), m_directory(), m_modelMatrix(glm::mat4(1.0f)), m_normalMatrix(glm::mat3(1.0f)), m_translation(glm::vec3(0.0f)), 
-	m_rotation(glm::vec3(0.0f)), m_scale(glm::vec3(1.0f))
+	m_rotation(glm::vec3(0.0f)), m_scale(glm::vec3(1.0f)), m_quaternion(glm::quat(1.0f, 0.0f, 0.0f, 0.0f))
 {
 	clearAll();
 	updateMatrices();
@@ -161,6 +162,15 @@ void Model::setTranslation(const glm::vec3& translation)
 void Model::setRotation(const glm::vec3& rotation)
 {
 	m_rotation = rotation;
+
+	m_quaternion =  glm::angleAxis(rotation.z, glm::vec3(0, 0, 1)) *
+					glm::angleAxis(rotation.y, glm::vec3(0, 1, 0)) *
+					glm::angleAxis(rotation.x, glm::vec3(1, 0, 0));
+}
+
+void Model::setRotation(const glm::quat& rotation)
+{
+	m_quaternion = glm::normalize(rotation);
 }
 
 void Model::setScale(const glm::vec3& scale)
@@ -189,7 +199,7 @@ void Model::clearAll()
 	clearRotation();
 	clearScale();
 	m_modelMatrix = glm::mat4(1.0f);
-	m_normalMatrix = glm::mat4(1.0f);
+	m_normalMatrix = glm::mat3(1.0f);
 }
 
 void Model::updateMatrices()
@@ -197,9 +207,9 @@ void Model::updateMatrices()
 	m_modelMatrix = glm::mat4(1.0f);
 
 	m_modelMatrix = glm::translate(m_modelMatrix, m_translation);
-	m_modelMatrix = glm::rotate(m_modelMatrix, m_rotation.x, { 1, 0, 0 });
-	m_modelMatrix = glm::rotate(m_modelMatrix, m_rotation.y, { 0, 1, 0 });
-	m_modelMatrix = glm::rotate(m_modelMatrix, m_rotation.z, { 0, 0, 1 });
+
+	m_modelMatrix *= glm::mat4_cast(m_quaternion);
+	
 	m_modelMatrix = glm::scale(m_modelMatrix, m_scale);
 
 	m_normalMatrix = glm::transpose(glm::inverse(glm::mat3(m_modelMatrix)));

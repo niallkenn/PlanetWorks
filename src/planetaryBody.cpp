@@ -122,17 +122,11 @@ void PlanetaryBody::generateTiles()
 		}
 	}
 
-	std::vector<Texture> textures{};
-	Texture texture("resources/textures/tileFilled.png", "texture_diffuse");
-	textures.push_back(std::move(texture));
+	m_tileMesh = std::make_unique<Mesh>();
 
-	m_tileMesh = std::make_unique<Mesh>(
-		std::vector<Vertex>{},
-		std::vector<unsigned int>{},
-		std::move(textures),
-		0.0f,
-		0.0f
-	);
+	Texture texture("resources/textures/tileFilled.png", "texture_diffuse");
+
+	updateTileTexture(std::move(texture));
 
 	generateTileGrid();
 	updateSelectedTiles();
@@ -179,7 +173,7 @@ void PlanetaryBody::updateTileTexture(Texture texture)
 {
 	std::vector<Texture> textures{};
 	textures.push_back(std::move(texture));
-	m_tileMesh->material.textures = std::move(textures);
+	m_tileMesh->material.updateTextures(std::move(textures));
 }
 
 void PlanetaryBody::drawTiles(Shader& shader)

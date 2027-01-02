@@ -18,6 +18,8 @@ class Material
 public:
 	Material(std::vector<Texture> textures, float shininess, float emissionStrength);
 
+	Material() = default;
+
 	~Material() = default;
 
 	Material(const Material& other) = delete;
@@ -33,6 +35,7 @@ public:
 	float emissionStrength;
 
 	void bind(Shader& shader);
+	void updateTextures(std::vector<Texture> newTextures);
 };
 
 #endif // MAT_HPP
